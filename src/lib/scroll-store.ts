@@ -36,7 +36,7 @@ export function scrollToId(id: string) {
 export function scrollIntoReach(el: HTMLElement) {
   const { top } = el.getBoundingClientRect();
   if (top >= 60 && top < window.innerHeight * 0.6) return;
-  if (lenis) lenis.scrollTo(el, { offset: -100, duration: 0.9 });
+  if (lenis) lenis.scrollTo(el, { offset: -200, duration: 0.9 });
   else el.scrollIntoView({ block: 'center' });
 }
 

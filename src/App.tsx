@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { About } from '@/components/About';
+import { Sumi } from '@/components/Sumi';
 import { Contact } from '@/components/Contact';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Hero } from '@/components/Hero';
@@ -104,6 +105,7 @@ export default function App() {
           <Hire />
           <Contact />
         </main>
+        <Sumi ready={!loading} />
       </div>
       <div className="grain" aria-hidden />
       {showScene && (

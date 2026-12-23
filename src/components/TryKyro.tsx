@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { tryKyro as copy } from '@/content/site';
+import { tellSumi } from '@/lib/sumi-store';
 import { scrollIntoReach } from '@/lib/scroll-store';
 import { Section } from './Section';
 
@@ -46,6 +47,7 @@ export function TryKyro() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    tellSumi(null);
     const address = wallet.trim();
     if (!WALLET.test(address)) {
       setState({ kind: 'error', problem: 'invalid' });
@@ -59,7 +61,9 @@ export function TryKyro() {
     const next = await check(address, useCase, ctrl.signal).catch((): State => ({ kind: 'error', problem: 'failed' }));
     window.clearTimeout(timer);
     // A newer check has taken over, so this answer is no longer wanted.
-    if (running.current === ctrl) setState(next);
+    if (running.current !== ctrl) return;
+    setState(next);
+    if (next.kind === 'done') tellSumi(next.data.decision);
   };
 
   const busy = state.kind === 'busy';

@@ -46,10 +46,10 @@ export const products: Product[] = [
     imageAlt: 'Kyro counterparty check page',
     imageSize: [1920, 1080],
     what: [
-      'Check a wallet before you pay it. Kyro reads its history on Arc and five other EVM chains, then answers allow, caution or block with the reasons and a suggested USDC limit.',
-      'It has a public API, a TypeScript SDK on npm, docs and a console with plans paid in USDC. Agents can pay per check over x402.',
+      'Check any wallet before you pay it. Kyro reads its history on Arc and five other EVM chains, then answers allow, caution or block, with reasons and suggested USDC limit.',
+      'Comes with public API, TypeScript SDK on npm, docs and console with plans paid in USDC. Agents can pay per check over x402.',
     ],
-    hard: { label: 'the hard part', text: 'A wallet with no history is not a bad wallet. Missing or old data gives caution and only real risk signals can block.' },
+    hard: { label: 'hard part', text: 'No history does not make wallets bad. Missing or old data gives caution. Only real risk signals can block.' },
     stack: 'Next.js, TypeScript, Supabase Postgres, viem, OpenAPI',
     video: { id: 'Sz9Zop2ooPs', title: 'Kyro product demo', length: '4:00' },
     links: [
@@ -70,10 +70,10 @@ export const products: Product[] = [
     imageAlt: 'Turnstile city entrance with the Neon Night at Metropolis venue',
     imageSize: [1920, 1080],
     what: [
-      'Buy a ticket with a passkey, then use the same passkey at the door. No seed phrase and no wallet app.',
-      'Behind it are Solidity contracts on Monad testnet with 62 tests, a relayer that pays the gas, an Envio indexer and a 3D venue where you pick your seat. Built for Monad Metropolis.',
+      'Buy tickets with your passkey, then get in with it too. No seed phrase, no wallet app.',
+      'Solidity contracts on Monad testnet with 62 tests, relayer that pays gas for users, Envio indexer and 3D venue where you pick your seat. Built for Monad Metropolis.',
     ],
-    hard: { label: 'the hard part', text: 'One passkey does three jobs: it owns the account, signs the rotating door code and encrypts a private passport. Each job got its own key so they never mix.' },
+    hard: { label: 'hard part', text: 'One passkey does three jobs: owns your account, signs rotating door codes and encrypts your private passport. Each job got its own key so they never mix.' },
     stack: 'Solidity, Foundry, TypeScript, Hono, Envio, React Three Fiber',
     video: { id: '-3w3MaVMfJI', title: 'Turnstile demo', length: '1:44' },
     links: [
@@ -92,10 +92,10 @@ export const products: Product[] = [
     imageAlt: 'Clearbook ledger of a public Solana wallet with positions and tax lots',
     imageSize: [1600, 900],
     what: [
-      'Paste a Solana wallet and get a brokerage statement for its tokenized stocks, with positions, tax lots and profit or loss. It exports to CSV and PDF.',
-      'A wallet can sign the statement on Solana and a separate Rust program verifies it. Built for the Stocklana hackathon.',
+      'Paste any Solana wallet and get brokerage statements for its tokenized stocks, with positions, tax lots and profit or loss. Exports to CSV and PDF.',
+      'Wallets can sign statements on Solana and my Rust verifier checks them. Built for Stocklana hackathon.',
     ],
-    hard: { label: 'the hard part', text: 'Some tokens arrive with no known cost. Clearbook labels them and keeps them out of the totals instead of guessing a number.' },
+    hard: { label: 'hard part', text: 'Some tokens arrive with no known cost. Clearbook labels them and keeps them out of totals instead of guessing.' },
     stack: 'React, Vite, Express, Postgres, Drizzle, Rust',
     video: { id: 'ifhFq605rsQ', title: 'Clearbook product demo', length: '2:53' },
     links: [
@@ -114,10 +114,10 @@ export const products: Product[] = [
     imageAlt: 'LumenMarc live reading gauge',
     imageSize: [1920, 1080],
     what: [
-      'Is this token the real Coinbase stock and is the price fair? LumenMarc checks the token against the list Coinbase publishes, then compares live pool prices on Base with the Chainlink reference.',
-      'There is a public JSON API with 24 hours of history. Built for the Base Build Builder Quest.',
+      'Is this token really from Coinbase? Is its price fair? LumenMarc checks tokens against Coinbase published list, then compares live pool prices on Base with Chainlink.',
+      'Public JSON API with 24 hours of history. Built for Base Build Builder Quest.',
     ],
-    hard: { label: 'the hard part', text: 'These tokens trade all day but the US stock market closes. So every reading shows how old the reference price is and if the market is open.' },
+    hard: { label: 'hard part', text: 'Tokens trade all day but US stock markets close. So every reading shows how old its reference price is and if markets are open.' },
     stack: 'React 19, Vite, Express, viem, Drizzle, Postgres',
     links: [
       { label: 'lumenmarc.netlify.app', href: 'https://lumenmarc.netlify.app' },
@@ -135,10 +135,10 @@ export const products: Product[] = [
     imageAlt: 'Suho recipient assay page',
     imageSize: [1920, 1080],
     what: [
-      'Check the recipient, send, then change your mind for 600 seconds. Three Solidity contracts on GIWA Sepolia hold the transfer until that window ends.',
-      'The console shows the recipient verdict, your guarded sends and an activity ledger read from chain events.',
+      'Check who you are paying, send, then change your mind for 600 seconds. Three Solidity contracts on GIWA Sepolia hold funds until that window ends.',
+      'Its console shows recipient verdicts, your guarded sends and activity read from chain events.',
     ],
-    hard: { label: 'why I built it', text: 'Most wallets treat the address as the last thing you type. Suho checks it before you sign.' },
+    hard: { label: 'why I built it', text: 'Most wallets let you paste any address and send. Suho checks it before you sign.' },
     stack: 'Solidity, Hardhat, Next.js, viem, Tailwind CSS',
     links: [
       { label: 'thesuho.xyz', href: 'https://www.thesuho.xyz' },

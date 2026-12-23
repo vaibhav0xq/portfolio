@@ -453,6 +453,147 @@
     border-left: 2px solid var(--color-red);
   }
 
+  /* Sumi. The wrapper has no size; the drawing hangs above the point where his feet are. */
+  .sumi,
+  .sumi-scrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 8;
+    will-change: transform;
+  }
+  .sumi {
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .sumi.is-out {
+    opacity: 0;
+  }
+  .sumi.is-out svg {
+    pointer-events: none !important;
+  }
+  .sumi svg {
+    position: absolute;
+    width: auto;
+    transform-origin: 50% 100%;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .sumi svg:active {
+    cursor: grabbing;
+  }
+  .sumi-say {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0.2rem 0.7rem 0.3rem;
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--color-ink);
+    background: var(--color-card);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 15px 120px 15px 100px / 100px 15px 120px 15px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+  .sumi-say.is-on {
+    opacity: 1;
+  }
+  .sumi-sign > * {
+    display: none;
+  }
+  .sumi-sign[data-kind='allow'] :is(.s-pole, .s-allow),
+  .sumi-sign[data-kind='caution'] :is(.s-pole, .s-caution),
+  .sumi-sign[data-kind='block'] :is(.s-pole, .s-block),
+  .sumi-sign[data-kind='mail'] .s-mail {
+    display: inline;
+  }
+  /* The drawing is mirrored when he turns; the check mark must not be. */
+  .is-left .s-allow path {
+    transform: scaleX(-1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sumi-zzz text {
+    opacity: 0;
+  }
+  .is-asleep .sumi-zzz text {
+    animation: sumi-zzz 2.4s ease-in-out infinite;
+  }
+  .is-asleep .sumi-zzz text:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  .is-asleep .sumi-zzz text:nth-child(3) {
+    animation-delay: 0.8s;
+  }
+  @keyframes sumi-zzz {
+    30%,
+    70% {
+      opacity: 1;
+    }
+  }
+  .sumi-scrap {
+    padding: 0.3rem 0.55rem 0.2rem;
+    font-family: var(--font-type);
+    font-size: 0.72rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    background: #ffe9a8;
+    border: 1px dashed rgba(29, 26, 22, 0.55);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sumi-scrap.is-on {
+    opacity: 1;
+  }
+  /* Cut in two: the text goes and both halves slide apart. */
+  .sumi-scrap.is-cut {
+    color: transparent;
+    background: none;
+    border-color: transparent;
+  }
+  .sumi-scrap.is-cut::before,
+  .sumi-scrap.is-cut::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: -1px;
+    padding: inherit;
+    color: var(--color-red);
+    background: #ffe9a8;
+    border: 1px dashed rgba(29, 26, 22, 0.55);
+    clip-path: polygon(0 0, 64% 0, 40% 100%, 0 100%);
+    animation: scrap-left 1.5s ease-in 0.15s forwards;
+  }
+  .sumi-scrap.is-cut::after {
+    clip-path: polygon(64% 0, 100% 0, 100% 100%, 40% 100%);
+    animation-name: scrap-right;
+  }
+  @keyframes scrap-left {
+    30% {
+      transform: translate(-9px, -5px) rotate(-9deg);
+      opacity: 1;
+    }
+    to {
+      transform: translate(-22px, 26px) rotate(-38deg);
+      opacity: 0;
+    }
+  }
+  @keyframes scrap-right {
+    30% {
+      transform: translate(10px, -8px) rotate(11deg);
+      opacity: 1;
+    }
+    to {
+      transform: translate(26px, 24px) rotate(46deg);
+      opacity: 0;
+    }
+  }
+
   /* Rubber stamp */
   .stamp {
     display: inline-block;
@@ -693,7 +834,8 @@
    Outside the layers, so it wins over the utility classes on the same elements. */
 @media (min-width: 900px) and (max-height: 760px) {
   #projects {
-    padding-top: 3.5rem;
+    padding-top: 4.6rem;
+    padding-bottom: 1rem;
   }
   #projects .sec-head {
     margin-bottom: 1rem !important;
@@ -712,5 +854,37 @@
   }
   #projects .wrap:last-child {
     margin-top: 1rem;
+  }
+}
+
+/* The first screen has to end on the pen line, buttons and all, on ordinary laptops too. */
+@media (min-width: 900px) and (max-height: 880px) {
+  #top .display {
+    font-size: 4.1rem;
+  }
+  #top .lede {
+    margin-top: 1.1rem;
+    font-size: 1.08rem;
+    max-width: 38rem;
+  }
+  #top .cta {
+    margin-top: 1.3rem;
+  }
+  #top #prints-anchor {
+    height: 440px;
+  }
+}
+@media (min-width: 900px) and (max-height: 720px) {
+  #top .display {
+    font-size: 3.4rem;
+  }
+  #top .status {
+    margin-bottom: 0.9rem;
+  }
+  #top .lede {
+    margin-top: 0.9rem;
+  }
+  #top #prints-anchor {
+    height: 400px;
   }
 }

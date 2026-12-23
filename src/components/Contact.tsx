@@ -3,6 +3,7 @@ import { asset, identity, resumePath } from '@/content/profile';
 import { contact } from '@/content/site';
 import { gsap, reducedMotion } from '@/lib/motion';
 import { scrollToTop } from '@/lib/scroll-store';
+import { SumiToggle } from './Sumi';
 import { Doodle } from './Doodle';
 import { Underline } from './Marks';
 import { Img } from './Img';
@@ -80,17 +81,18 @@ export function Contact() {
           </div>
         </div>
 
-        <footer className="mt-24 flex flex-col gap-4 border-t border-dashed border-ink/25 pb-8 pt-6 type text-[0.9rem] text-ink-2 md:mt-32 md:flex-row md:items-center md:justify-between">
+        <footer data-perch className="mt-24 flex flex-col gap-4 border-t border-dashed border-ink/25 pb-8 pt-6 type text-[0.9rem] text-ink-2 md:mt-32 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[46rem]">
             <span>{contact.footer}</span>
             <p className="m-0 mt-1.5 text-[0.82rem]">{contact.independent}</p>
+            <SumiToggle className="mt-2 text-[0.82rem]" />
           </div>
           <button
             type="button"
             onClick={scrollToTop}
             className="hand flex items-center gap-2 self-start text-[1.35rem] text-ink hover:text-red md:self-auto"
           >
-            back to the top
+            back to top
             <Doodle name="arrow" width={40} className="-rotate-[100deg]" />
           </button>
         </footer>

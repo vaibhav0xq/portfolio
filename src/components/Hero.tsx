@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { hero } from '@/content/site';
+import { sumi, hero } from '@/content/site';
+import { useSumi } from '@/lib/sumi-store';
 import { gsap, reducedMotion } from '@/lib/motion';
 import { scrollToId } from '@/lib/scroll-store';
+import { SumiToggle } from './Sumi';
 import { Doodle } from './Doodle';
 import { Underline } from './Marks';
 import { PrintFace } from './PrintFace';
@@ -54,6 +56,7 @@ function PrintsFallback({ hidden }: { hidden: boolean }) {
 
 export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const on = useSumi();
 
   useEffect(() => {
     if (!revealed || !root.current) return;
@@ -75,7 +78,6 @@ export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: 
         .fromTo(navDraw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.6)
         .fromTo('.lede', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.7)
         .fromTo('.cta > *', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08 }, 0.9)
-        .fromTo('.hero-note', { autoAlpha: 0, rotate: -6 }, { autoAlpha: 1, rotate: -2.5, duration: 0.7 }, 1.2)
         .fromTo('.strip', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 1.4)
         .fromTo(
           '.pop',
@@ -89,7 +91,7 @@ export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: 
 
   return (
     <section ref={root} id="top" className="wrap relative" aria-label="Intro">
-      <div className="grid items-center gap-10 pb-8 pt-4 md:min-h-[calc(100svh-10.5rem)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:pt-6">
+      <div className="grid items-center gap-10 pb-4 pt-4 md:min-h-[calc(100svh-16.5rem)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:pt-6">
         <div className="relative">
           <p className="status type mb-6 flex items-center gap-2.5 text-ink-2" style={{ opacity: 0 }}>
             <span className="inline-block size-2.5 rounded-full bg-red shadow-[0_0_0_4px_rgba(209,59,44,0.16)]" />
@@ -135,6 +137,7 @@ export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: 
             </a>
             <a
               href="#contact"
+              data-perch="spare"
               className="box"
               style={{ opacity: 0 }}
               onClick={(e) => {
@@ -145,31 +148,40 @@ export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: 
               {hero.secondary}
             </a>
           </div>
-          <p className="hero-note note relative mt-7 ml-1 inline-block max-w-[20rem]" style={{ opacity: 0 }}>
-            {hero.note}
-            <Doodle name="arrow" width={64} className="absolute -right-[80px] top-0 rotate-[8deg]" />
-          </p>
         </div>
 
         <div className="relative">
           <div id={PRINT_ANCHOR_ID} className="relative hidden h-[540px] w-full md:block" aria-hidden />
           <PrintsFallback hidden={printsLive} />
           <Doodle name="sparkle" width={58} className="pop absolute left-[30%] -top-6" />
-          <Doodle name="coffee" width={64} className="pop absolute -left-6 bottom-10 -rotate-6" />
           <Doodle name="plant" width={78} className="pop absolute -right-2 bottom-[120px] hidden md:block" />
           <Doodle name="bubble" width={56} className="pop absolute left-[8%] -top-1 hidden md:block" />
         </div>
       </div>
 
-      <div className="strip flex items-end justify-between pb-6 type text-ink-2" style={{ opacity: 0 }}>
-        <span className="hand flex items-center gap-2 text-[1.4rem] text-ink">
-          {hero.scroll}
-          <Doodle name="arrow" width={40} className="rotate-[80deg]" />
-        </span>
-        <span className="flex items-center gap-2.5">
-          <span className="inline-block size-[7px] rounded-full bg-red" />
-          {hero.now}
-        </span>
+      {/* The pen line at the foot of the first screen, where Sumi starts out. */}
+      <div className="strip pb-4" style={{ opacity: 0 }}>
+        <div className="relative h-[70px]">
+          <Doodle name="plant" width={62} className="absolute bottom-0 left-[46%] hidden md:block" />
+          <Doodle name="coffee" width={46} className="absolute bottom-0 right-[4%]" />
+          <svg data-perch className="absolute inset-x-0 bottom-0 h-[3px] w-full overflow-visible" viewBox="0 0 1200 3" preserveAspectRatio="none" aria-hidden>
+            <path d="M0 1.5 C 160 0.4, 330 2.6, 520 1.4 S 900 0.5, 1200 1.8" fill="none" stroke="var(--color-ink)" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+          </svg>
+        </div>
+        <div className="type mt-3 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-ink-2">
+          <span className="hand flex items-center gap-2 text-[1.4rem] text-ink">
+            {hero.scroll}
+            <Doodle name="arrow" width={34} className="rotate-[80deg]" />
+          </span>
+          <span className="order-last w-full md:order-none md:w-auto">
+            <span className="note mr-3 text-[1.3rem]">{on ? sumi.intro : sumi.outro}</span>
+            <SumiToggle className="text-[0.85rem]" />
+          </span>
+          <span className="flex items-center gap-2.5">
+            <span className="inline-block size-[7px] rounded-full bg-red" />
+            {hero.now}
+          </span>
+        </div>
       </div>
     </section>
   );

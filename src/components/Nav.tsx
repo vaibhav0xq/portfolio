@@ -127,11 +127,11 @@ export function Nav() {
     <>
       <header className="wrap flex items-center justify-between pt-6 md:pt-7 reveal" data-nav>
         <Logo />
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10" aria-label="Sections">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-10" aria-label="Sections">
           <Links active={active} />
         </nav>
-        <div className="hidden md:block">{resume}</div>
-        <button type="button" className="box is-small md:hidden" onClick={openMenu} aria-expanded={open} aria-controls="menu">
+        <div className="hidden lg:block">{resume}</div>
+        <button type="button" className="box is-small lg:hidden" onClick={openMenu} aria-expanded={open} aria-controls="menu">
           menu
         </button>
       </header>
@@ -144,11 +144,11 @@ export function Nav() {
       >
         <div className="wrap flex items-center justify-between py-3">
           <Logo small />
-          <nav className="hidden md:flex items-center gap-7" aria-label="Sections">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Sections">
             <Links active={active} />
           </nav>
-          <div className="hidden md:block">{resume}</div>
-          <button type="button" className="box is-small md:hidden" onClick={openMenu} aria-expanded={open} aria-controls="menu">
+          <div className="hidden lg:block">{resume}</div>
+          <button type="button" className="box is-small lg:hidden" onClick={openMenu} aria-expanded={open} aria-controls="menu">
             menu
           </button>
         </div>
