@@ -29,6 +29,8 @@ export function createSmoothScroll() {
 }
 
 /**
+ * Pen lines need autoRound off: GSAP rounds pixel values, which turns a 1 to 0 dash offset into one jump.
+ *
  * Wires every .reveal, .draw and .pop inside a root so each one animates when it reaches the
  * viewport. Elements that arrive in the same frame stagger together. Returns a cleanup.
  */
@@ -57,7 +59,7 @@ export function animateOnScroll(root: Element) {
     ...ScrollTrigger.batch(draws, {
       start: 'top 82%',
       once: true,
-      onEnter: (batch) => gsap.to(batch, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.15, delay: 0.35}),
+      onEnter: (batch) => gsap.to(batch, { strokeDashoffset: 0, autoRound: false, duration: 1.1, ease: 'power2.inOut', stagger: 0.15, delay: 0.35}),
     }),
     ...ScrollTrigger.batch(pops, {
       start: 'top 88%',

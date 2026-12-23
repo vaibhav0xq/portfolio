@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { sumi, hero } from '@/content/site';
+import { chapters, sumi, hero } from '@/content/site';
 import { useSumi } from '@/lib/sumi-store';
 import { gsap, reducedMotion } from '@/lib/motion';
 import { scrollToId } from '@/lib/scroll-store';
@@ -12,44 +12,32 @@ export const PRINT_ANCHOR_ID = 'prints-anchor';
 
 const prints = hero.prints;
 
+// Where each print sits: community, builder, creator. Phones stack them, wide screens use the 3D layout.
+const spots = [
+  'w-[76%] rotate-[-3deg] md:left-[-5%] md:top-0 md:w-[48%]',
+  'z-[2] -mt-[4%] ml-auto w-[84%] rotate-[2.5deg] md:right-0 md:top-[10%] md:mt-0 md:w-[54%]',
+  'z-[3] -mt-[5%] w-[82%] rotate-[-1.5deg] md:bottom-0 md:left-[-6%] md:mt-0 md:w-[49%]',
+];
+
 /**
- * Static prints for phones and for browsers without WebGL. Same pages as the 3D ones. Phones get
- * the sketch and the note at a readable size; the code page needs the wider layout. On wide
+ * Static prints for phones and for browsers without WebGL. Same pages as the 3D ones. On wide
  * screens they sit over the anchor until the 3D layer has painted, then they step aside.
  */
 function PrintsFallback({ hidden }: { hidden: boolean }) {
-  const [code, sketch, note] = prints;
   return (
     <div
-      className={`relative z-[1] mx-auto mt-14 w-full max-w-[520px] md:absolute md:inset-x-0 md:top-1/2 md:mt-0 md:h-[440px] md:-translate-y-1/2 ${hidden ? 'md:hidden' : ''}`}
+      className={`relative z-[1] mx-auto mt-14 w-full max-w-[520px] md:absolute md:inset-x-0 md:top-1/2 md:mt-0 md:h-[500px] md:-translate-y-1/2 ${hidden ? 'md:hidden' : ''}`}
       aria-hidden
     >
-      <figure className="print is-small m-0 hidden w-[52%] md:absolute md:left-0 md:top-[6%] md:block" style={{ transform: 'rotate(-3.5deg)', zIndex: 2 }}>
-        <span className="tape tl" />
-        <span className="tape tr" />
-        <PrintFace item={code} />
-        <figcaption className="cap">
-          {code.caption} <span>{code.date}</span>
-        </figcaption>
-      </figure>
-      <figure className="print is-small relative m-0 w-[78%] md:absolute md:right-0 md:top-0 md:w-[46%]" style={{ transform: 'rotate(-3deg)' }}>
-        <span className="tape tc" />
-        <PrintFace item={sketch} />
-        <figcaption className="cap">
-          {sketch.caption} <span>{sketch.date}</span>
-        </figcaption>
-      </figure>
-      {/* In flow on phones, so the fallback is as tall as its prints. Absolute in the wide layout. */}
-      <figure
-        className="print is-small relative -mt-[6%] ml-auto w-[66%] md:absolute md:bottom-0 md:right-[2%] md:mt-0 md:w-[44%]"
-        style={{ transform: 'rotate(2.5deg)', zIndex: 3 }}
-      >
-        <span className="tape tc" />
-        <PrintFace item={note} />
-        <figcaption className="cap">
-          {note.caption} <span>{note.date}</span>
-        </figcaption>
-      </figure>
+      {prints.map((item, i) => (
+        <figure key={item.key} className={`print is-small relative m-0 md:absolute ${spots[i]}`}>
+          <span className="tape tc" />
+          <PrintFace item={item} />
+          <figcaption className="cap">
+            {item.caption} <span>{item.date}</span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -74,8 +62,8 @@ export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: 
       tl.to(nav, { autoAlpha: 1, y: 0, duration: 0.8 }, 0)
         .fromTo('.status', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.1)
         .fromTo('.line', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.09, ease: 'power4.out' }, 0.15)
-        .fromTo('.h-mark .draw', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.9)
-        .fromTo(navDraw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.6)
+        .fromTo('.h-mark .draw', { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.9, ease: 'power2.inOut' }, 0.9)
+        .fromTo(navDraw, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.7, ease: 'power2.inOut' }, 0.6)
         .fromTo('.lede', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.7)
         .fromTo('.cta > *', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08 }, 0.9)
         .fromTo('.strip', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 1.4)
@@ -124,38 +112,30 @@ export function Hero({ revealed, printsLive }: { revealed: boolean; printsLive: 
             {hero.lede.after}
           </p>
           <div className="cta mt-8 flex flex-wrap gap-3.5">
-            <a
-              href="#projects"
-              className="box is-red"
-              style={{ opacity: 0 }}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId('projects');
-              }}
-            >
-              {hero.primary}
-            </a>
-            <a
-              href="#contact"
-              data-perch="spare"
-              className="box"
-              style={{ opacity: 0 }}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId('contact');
-              }}
-            >
-              {hero.secondary}
-            </a>
+            {Object.entries(chapters).map(([id, c]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                data-perch={id === 'creator' ? 'spare' : undefined}
+                className="box"
+                style={{ opacity: 0 }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId(id);
+                }}
+              >
+                <span className="hand -my-1 text-[1.6rem] leading-none text-red">{c.n}.</span>
+                {c.label}
+              </a>
+            ))}
           </div>
         </div>
 
         <div className="relative">
           <div id={PRINT_ANCHOR_ID} className="relative hidden h-[540px] w-full md:block" aria-hidden />
           <PrintsFallback hidden={printsLive} />
-          <Doodle name="sparkle" width={58} className="pop absolute left-[30%] -top-6" />
-          <Doodle name="plant" width={78} className="pop absolute -right-2 bottom-[120px] hidden md:block" />
-          <Doodle name="bubble" width={56} className="pop absolute left-[8%] -top-1 hidden md:block" />
+          <Doodle name="sparkle" width={58} className="pop absolute right-[16%] -top-8 hidden md:block" />
+          <Doodle name="bubble" width={56} className="pop absolute right-[4%] bottom-[30px] hidden md:block" />
         </div>
       </div>
 

@@ -68,12 +68,12 @@ export function Preloader({ onReveal, onDone }: Props) {
       } else {
         gsap.set(letters, { strokeDasharray: 1, strokeDashoffset: 1 });
         write
-          .to(letters, { strokeDashoffset: 0, duration: 0.34, ease: 'power1.inOut', stagger: 0.13 }, 0)
+          .to(letters, { strokeDashoffset: 0, autoRound: false, duration: 0.34, ease: 'power1.inOut', stagger: 0.13 }, 0)
           .to(letters, { fill: 'var(--color-ink)', duration: 0.6, ease: 'power2.out', stagger: 0.03 }, '-=0.5')
           .to(counter, { v: 100, duration: 2.7, ease: 'power1.inOut', onUpdate: () => setCount(Math.round(counter.v)) }, 0);
         if (line.current) {
           gsap.set(line.current, { strokeDasharray: 1, strokeDashoffset: 1 });
-          write.to(line.current, { strokeDashoffset: 0, duration: 2.7, ease: 'power1.inOut' }, 0);
+          write.to(line.current, { strokeDashoffset: 0, autoRound: false, duration: 2.7, ease: 'power1.inOut' }, 0);
         }
       }
 

@@ -1,16 +1,19 @@
 # Vaibhav Gangani, portfolio
 
-Source of my personal site: the community work I did at Talus Labs, the products I have built and how to reach me. One page, static, built with React and Vite.
+Source of my personal site: the community work I did at Talus Labs, the products I have built, the content I make and how to reach me. One page, static, built with React and Vite.
 
 Live: [vaibhav0xq.com](https://vaibhav0xq.com)
 
 ## What is on the page
 
 - Work: Kyro, the Arc India chapter and the Discord moderation role at Talus Labs, with a board of screenshots from the community.
-- Projects: Kyro, Turnstile, Clearbook, LumenMarc and Suho, each with a screenshot, the stack and links. Three have a demo video.
-- About: a short introduction and the tools I work with.
-- Hire me: two paths, developer or community moderator, each with proof on the page, plus the resume.
-- Contact: email, GitHub, LinkedIn and X, plus the resume as a PDF.
+The page has three chapters, one for each side of my work:
+
+1. Community: the Discord moderation role at Talus Labs with a board of screenshots, then the Arc India chapter.
+2. Builder: Kyro, Turnstile, Clearbook, LumenMarc and Suho with screenshots, stack and links. Then what broke in Clearbook and how I fixed it, drawn by a red pen that follows the scroll (`src/components/Rebuild.tsx`).
+3. Creator: videos that play on the page, help guides, session recaps and build logs.
+
+After that: a short about, a hire me section for each of the three, contact and the resume as a PDF. A button in the hire me section has Sumi drop in one folded letter with the short version (`src/components/ShortCard.tsx`).
 
 ## Stack
 

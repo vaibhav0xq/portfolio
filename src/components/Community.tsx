@@ -1,16 +1,16 @@
 import { useCallback, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { asset } from '@/content/profile';
-import { work } from '@/content/site';
+import { chapters, work } from '@/content/site';
 import { Doodle } from './Doodle';
 import { Img } from './Img';
 import { Lightbox } from './Lightbox';
-import { Section } from './Section';
+import { Chapter } from './Chapter';
 
 const tilts = [-1.4, 1.2, -0.8, 0.9, -1.1];
 
 type Item = (typeof work.board.items)[number];
 
-export function Work() {
+export function Community() {
   const [openItem, setOpenItem] = useState<Item | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -26,10 +26,10 @@ export function Work() {
   }, []);
 
   return (
-    <Section id="work" idx={work.idx} title={work.title} pen={work.pen} className="pt-24 md:pt-32">
-      <div className="grid gap-6">
-        {work.rows.map((row, i) => (
-          <article key={row.role} className={`card reveal grid gap-5 px-6 py-6 md:grid-cols-[190px_1fr_250px] md:gap-8 md:px-8 md:py-7 ${i % 2 ? 'alt' : ''}`}>
+    <Chapter id="community" {...chapters.community}>
+      <div className="wrap grid gap-6">
+        {work.rows.map((row: (typeof work.rows)[number] & { tools?: string }, i) => (
+          <article key={row.role} className={`card reveal grid gap-5 px-6 py-6 md:grid-cols-[170px_1fr] md:gap-8 lg:grid-cols-[190px_1fr_250px] md:px-8 md:py-7 ${i % 2 ? 'alt' : ''}`}>
             <div className="type text-ink-2">
               <b className="block font-normal text-red">{row.when}</b>
               {row.where}
@@ -42,8 +42,9 @@ export function Work() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
+              {row.tools && <p className="type mb-0 mt-4 text-[0.88rem] text-pencil">tools: {row.tools}</p>}
             </div>
-            <div className="relative hidden self-center md:block">
+            <div className="relative hidden self-center lg:block">
               <Doodle name={row.doodle} width={78} className="pop" />
               <span className="note absolute left-[96px] top-4 w-[130px] rotate-[-4deg] text-[1.3rem]">{row.tag}</span>
             </div>
@@ -51,7 +52,7 @@ export function Work() {
         ))}
       </div>
 
-      <div id="talus-board" className="board mt-16 scroll-mt-20 md:mt-24">
+      <div id="talus-board" className="wrap board mt-16 md:mt-24">
         <div className="board-head">
           <div className="mb-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <h3 className="h3 reveal text-[1.55rem] md:text-[1.7rem]">{work.board.title}</h3>
@@ -91,6 +92,6 @@ export function Work() {
           onClose={close}
         />
       )}
-    </Section>
+    </Chapter>
   );
 }

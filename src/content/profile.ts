@@ -47,7 +47,7 @@ export const products: Product[] = [
     imageSize: [1920, 1080],
     what: [
       'Check any wallet before you pay it. Kyro reads its history on Arc and five other EVM chains, then answers allow, caution or block, with reasons and suggested USDC limit.',
-      'Comes with public API, TypeScript SDK on npm, docs and console with plans paid in USDC. Agents can pay per check over x402.',
+      'Live since Arc mainnet launch day. Comes with public API, TypeScript SDK on npm, docs and console with plans paid in USDC. Agents can pay per check over x402.',
     ],
     hard: { label: 'hard part', text: 'No history does not make wallets bad. Missing or old data gives caution. Only real risk signals can block.' },
     stack: 'Next.js, TypeScript, Supabase Postgres, viem, OpenAPI',
@@ -75,7 +75,6 @@ export const products: Product[] = [
     ],
     hard: { label: 'hard part', text: 'One passkey does three jobs: owns your account, signs rotating door codes and encrypts your private passport. Each job got its own key so they never mix.' },
     stack: 'Solidity, Foundry, TypeScript, Hono, Envio, React Three Fiber',
-    video: { id: '-3w3MaVMfJI', title: 'Turnstile demo', length: '1:44' },
     links: [
       { label: 'turnstile.work', href: 'https://turnstile.work' },
       { label: 'GitHub', href: 'https://github.com/vaibhav0xq/turnstile' },
@@ -98,7 +97,6 @@ export const products: Product[] = [
     ],
     hard: { label: 'hard part', text: 'Some tokens arrive with no known cost. Clearbook labels them and keeps them out of totals instead of guessing.' },
     stack: 'React, Vite, Express, Postgres, Drizzle, Rust',
-    video: { id: 'ifhFq605rsQ', title: 'Clearbook product demo', length: '2:53' },
     links: [
       { label: 'clearbook.bond', href: 'https://clearbook.bond' },
       { label: 'GitHub', href: 'https://github.com/vaibhav0xq/clearbook' },
