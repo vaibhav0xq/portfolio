@@ -170,7 +170,7 @@ export function Projects() {
 
   return (
     <div ref={root}>
-      <section ref={stage} id="projects" className="relative overflow-x-clip pt-20 md:flex md:min-h-svh md:flex-col md:justify-center md:pt-0" aria-label={projects.title}>
+      <section ref={stage} id="projects" className="relative overflow-x-clip pt-14 md:flex md:min-h-svh md:flex-col md:pb-8 md:pt-24" aria-label={projects.title}>
         <div className="wrap">
           <div className="sec-head !mb-8">
             <span className="idx reveal">{projects.idx}</span>
@@ -178,20 +178,20 @@ export function Projects() {
             <span className="pen reveal">{projects.pen}</span>
           </div>
         </div>
-        <div className="wrap">
+        <div className="wrap md:my-auto">
           <div ref={track} className="rail-track reveal">
             {products.map((p, i) => (
               <Item key={p.name} p={p} i={i} total={total} onWatch={onWatch} />
             ))}
           </div>
         </div>
-        <div className="wrap mt-10 hidden items-center gap-6 md:flex motion-reduce:!hidden">
+        <div className="wrap mt-6 hidden items-center gap-6 md:flex motion-reduce:!hidden">
           <span className="type text-pencil">{projects.hint}</span>
-          <svg className="h-3 flex-1 overflow-visible" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden>
+          <svg data-perch className="h-3 flex-1 overflow-visible" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden>
             <path d="M2 7 C 100 3, 200 10, 300 6 S 500 4, 598 7" fill="none" stroke="rgba(29,26,22,0.18)" strokeWidth={2} strokeLinecap="round" />
             <path ref={bar} pathLength={1} d="M2 7 C 100 3, 200 10, 300 6 S 500 4, 598 7" fill="none" stroke="var(--color-red)" strokeWidth={2.4} strokeLinecap="round" style={{ strokeDasharray: 1, strokeDashoffset: 1 }} />
           </svg>
-          <span className="type tabular-nums text-ink-2">
+          <span className="type whitespace-nowrap tabular-nums text-ink-2">
             <span ref={counter}>01</span> / {String(total).padStart(2, '0')}
           </span>
         </div>
@@ -215,7 +215,7 @@ export function Projects() {
       </div>
 
       {watching?.video && (
-        <Lightbox video={watching.video.id} caption={watching.video.title} date={watching.video.length} closeLabel={projects.close} onClose={stopWatching} />
+        <Lightbox video={watching.video.id} caption={watching.video.title} date={watching.video.length} videoLabel={projects.onYouTube} closeLabel={projects.close} onClose={stopWatching} />
       )}
     </div>
   );

@@ -9,6 +9,7 @@ type Props = {
   alt?: string;
   /** A YouTube id. Shown in place of the image. */
   video?: string;
+  videoLabel?: string;
   width?: number;
   height?: number;
   caption: string;
@@ -21,7 +22,7 @@ type Props = {
  * One screenshot or demo video at full size on a sheet of paper. Holds the page still, takes focus and closes
  * on Escape or a click outside the print. The opener puts focus back where it was.
  */
-export function Lightbox({ src = '', alt = '', video, width, height, caption, date, closeLabel, onClose }: Props) {
+export function Lightbox({ src = '', alt = '', video, videoLabel, width, height, caption, date, closeLabel, onClose }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
@@ -59,7 +60,18 @@ export function Lightbox({ src = '', alt = '', video, width, height, caption, da
           <Img src={src} alt={alt} width={width} height={height} />
         )}
         <figcaption className="cap">
-          {caption} <span>{date}</span>
+          {caption}{' '}
+          <span>
+            {video && videoLabel && (
+              <>
+                <a className="link" href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noreferrer">
+                  {videoLabel}
+                </a>
+                {', '}
+              </>
+            )}
+            {date}
+          </span>
         </figcaption>
       </figure>
     </div>,

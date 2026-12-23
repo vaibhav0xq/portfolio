@@ -38,6 +38,19 @@ for (const rule of rules) {
     console.log(`ok: ${rule.label}`);
   }
 }
+// Copy that leans on "a", "an" and "the" reads like a machine wrote it, so the share is capped.
+const LIMIT = 0.03;
+let words = 0;
+let articles = 0;
+for (const file of ['src/content/site.ts', 'src/content/profile.ts']) {
+  for (const [, text] of readFileSync(path.join(root, file), 'utf8').matchAll(/'((?:[^'\\\n]|\\.){12,})'/g)) {
+    words += text.split(/\s+/).length;
+    articles += (text.match(/\b(a|an|the)\b/gi) ?? []).length;
+  }
+}
+const share = articles / words;
+if (share > LIMIT) status = 1;
+console.log(`${share > LIMIT ? 'FAIL' : 'ok'}: a, an and the are ${(share * 100).toFixed(1)}% of the copy (limit ${LIMIT * 100}%)`);
 process.exit(status);
 
 function walk(dir) {
