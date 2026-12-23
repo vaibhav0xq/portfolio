@@ -14,7 +14,7 @@ export function About() {
           ))}
           <Doodle name="coffee" width={58} className="pop mt-6 hidden md:block" />
         </div>
-        <dl className="card alt reveal m-0 grid content-start gap-4 px-6 py-6 md:px-7 md:py-7">
+        <dl className="card alt reveal m-0 grid gap-4 self-start px-6 py-6 md:px-7 md:py-7">
           {about.facts.map((f) => (
             <div key={f.k} className="grid grid-cols-[120px_1fr] gap-4 border-b border-dashed border-ink/20 pb-3.5 last:border-0 last:pb-0">
               <dt className="type text-pencil">{f.k}</dt>

@@ -3,7 +3,7 @@
 
 export const identity = {
   name: 'Vaibhav Gangani',
-  education: 'Diploma in Computer Engineering',
+  education: 'Computer Engineering',
   educationPeriod: '2021 to 2024',
   company: 'Talus Labs, Inc.',
   email: 'hello@vaibhav0xq.com',

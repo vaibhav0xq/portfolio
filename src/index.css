@@ -271,12 +271,12 @@
   }
   .video-print .play {
     position: absolute;
-    right: 28px;
-    bottom: 62px;
+    right: 20px;
+    bottom: 54px;
     display: grid;
     place-items: center;
-    width: 62px;
-    height: 62px;
+    width: 46px;
+    height: 46px;
     color: #fff5f0;
     background: var(--color-red);
     border: 2px solid var(--color-ink);
@@ -285,19 +285,8 @@
     transition: transform 0.2s ease;
   }
   .video-print .play svg {
-    width: 20px;
-    margin-left: 4px;
-  }
-  @media (max-width: 767px) {
-    .video-print .play {
-      right: 20px;
-      bottom: 54px;
-      width: 46px;
-      height: 46px;
-    }
-    .video-print .play svg {
-      width: 15px;
-    }
+    width: 15px;
+    margin-left: 3px;
   }
   .video-print:hover .play {
     transform: scale(1.1);

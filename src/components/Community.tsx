@@ -52,7 +52,7 @@ export function Community() {
         ))}
       </div>
 
-      <div id="talus-board" className="wrap board mt-16 md:mt-24">
+      <div id="talus-board" className="wrap board mt-16 scroll-mt-20 md:mt-24">
         <div className="board-head">
           <div className="mb-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <h3 className="h3 reveal text-[1.55rem] md:text-[1.7rem]">{work.board.title}</h3>

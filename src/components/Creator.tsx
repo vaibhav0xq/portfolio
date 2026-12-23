@@ -7,7 +7,7 @@ import { Doodle } from './Doodle';
 import { Img } from './Img';
 import { Lightbox } from './Lightbox';
 
-const tilts = [-1.3, 1.2];
+const tilts = [-1.3, 1.1, -0.9];
 
 type Video = (typeof creator.videos)[number];
 
@@ -32,7 +32,7 @@ export function Creator() {
           <h3 className="h3 reveal text-[1.55rem] md:text-[1.7rem]">{creator.videosTitle}</h3>
           <span className="note reveal text-[1.35rem]">{creator.videosPen}</span>
         </div>
-        <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+        <div className="grid gap-10 md:grid-cols-3 md:gap-7 lg:gap-10">
           {creator.videos.map((v, i) => (
             <div key={v.id} className="reveal">
               <button type="button" className="print tilt video-print" style={{ '--tilt': `${tilts[i]}deg` } as CSSProperties} onClick={play(v)} aria-label={`${creator.watch}: ${v.title}, ${v.length}`}>

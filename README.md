@@ -6,7 +6,6 @@ Live: [vaibhav0xq.com](https://vaibhav0xq.com)
 
 ## What is on the page
 
-- Work: Kyro, the Arc India chapter and the Discord moderation role at Talus Labs, with a board of screenshots from the community.
 The page has three chapters, one for each side of my work:
 
 1. Community: the Discord moderation role at Talus Labs with a board of screenshots, then the Arc India chapter.

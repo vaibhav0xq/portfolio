@@ -134,7 +134,7 @@ export const work = {
       role: 'Discord Moderator',
       org: 'Talus Labs, Inc.',
       points: [
-        'Started as volunteer in December 2024, helping members on Discord and Hub. Became paid moderator six months later, in June 2025.',
+        'Started as volunteer in December 2024, helping members on Discord and Hub. Became moderator six months later, in June 2025.',
         'Most of my time went to help channels: wallets that would not connect, missing roles, account problems. I answered in public, so others stuck on it could find my fix.',
         'Flagged impersonators, scam links and spam early and escalated serious cases.',
         'Wrote announcements for workshops and community takeover days, once with five hosts in one day.',
@@ -161,7 +161,7 @@ export const work = {
   board: {
     title: 'From Talus Discord',
     pen: 'posts from that time',
-    lede: 'Announcements I wrote, one fix that got people connected and some kind words on X. Click any to read it.',
+    lede: 'Help I gave, announcements I wrote and some kind words on X. Click any to read it.',
     open: 'open full size',
     close: 'close',
     items: [
@@ -169,7 +169,7 @@ export const work = {
         key: 'wallet-fix',
         src: 'community/wallet-fix.png',
         alt: 'Discord post by Vaibhav with numbered steps to connect a Solana wallet on the Talus hub. A member replies: thank you Vaibhav bro, now connected.',
-        cap: 'wallet fix that worked',
+        cap: 'wallet help guide',
         date: 'sep 2025',
         w: 717,
         h: 799,
@@ -290,7 +290,7 @@ export const tools = {
 
 export const creator = {
   videosTitle: 'Videos',
-  videosPen: 'two recent ones',
+  videosPen: 'recent ones',
   watch: 'watch',
   onYouTube: 'open on YouTube',
   close: 'close',
@@ -301,6 +301,13 @@ export const creator = {
       title: 'How Midnight lets banks use public chain without leaking customer data',
       cap: 'Midnight explainer',
       length: '2:00',
+    },
+    {
+      id: 'QS5MyGbrI1Q',
+      image: 'content/alphax.webp',
+      title: 'Short promo for AlphaX, made as their affiliate',
+      cap: 'AlphaX promo',
+      length: '0:40',
     },
     {
       id: 'vvtBida7fus',
@@ -319,13 +326,13 @@ export const creator = {
     },
     {
       title: 'Session recaps',
-      text: 'What happened in Arc India office hours and hangouts, written for Arc House and X.',
+      text: 'What happened in community calls and office hours, for everyone who missed them.',
       doodle: 'megaphone',
       link: { label: 'find me on X', href: 'https://x.com/vaibhav_0xq' },
     },
     {
       title: 'Build logs',
-      text: '37 posts on Arc House from August to December 2026, each explaining one change in Kyro to other builders.',
+      text: '37 posts from August to December 2026, each explaining one change in Kyro to other builders.',
       doodle: 'tools',
     },
   ] satisfies Writing[] as Writing[],
@@ -337,13 +344,13 @@ export const about = {
   title: 'About',
   pen: 'short version',
   text: [
-    'I am Vaibhav from India. I came into web3 through communities, first as volunteer, then as paid Discord moderator.',
-    'Then I began building products I kept wishing existed. I also make videos, write guides and post recaps of Arc India sessions.',
+    'I am Vaibhav from India. I came into web3 through communities, helping people on Discord.',
+    'Then I began building products I kept wishing existed and joined hackathons across different chains. I also make videos, guides and posts that explain web3 to people anywhere.',
   ],
   facts: [
     { k: 'based in', v: 'India, UTC+5:30, remote' },
-    { k: 'languages', v: 'English, Hindi, Gujarati and basic Japanese' },
-    { k: 'education', v: 'Diploma, Computer Engineering, 2021 to 2024' },
+    { k: 'language', v: 'English' },
+    { k: 'education', v: 'Computer Engineering, 2021 to 2024' },
     { k: 'chains so far', v: 'Arc, Base, GIWA, Monad, Sui, Solana' },
   ],
 };
@@ -365,7 +372,7 @@ export const hire = {
       text: 'When wallets will not connect I can work out why, because I build with those tools too.',
       proofLabel: 'see for yourself',
       proofs: [
-        { label: 'wallet fix that worked', to: 'talus-board' },
+        { label: 'my Discord work', to: 'talus-board' },
         { label: 'what I did at Talus', to: 'community' },
       ],
     },
