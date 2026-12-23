@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { asset, resumePath } from '@/content/profile';
 import { hire } from '@/content/site';
 import { gsap, reducedMotion, ScrollTrigger } from '@/lib/motion';
+import { scrollToId } from '@/lib/scroll-store';
 import { Doodle } from './Doodle';
-import { Check } from './Marks';
 import { Section } from './Section';
 
 export function Hire() {
@@ -31,23 +32,45 @@ export function Hire() {
 
   return (
     <Section id="hire" idx={hire.idx} title={hire.title} pen={hire.pen} className="pt-24 md:pt-32">
-      <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-        {hire.reasons.map((r, i) => (
-          <article key={r.n} className={`card reveal relative px-6 py-6 md:px-8 md:py-7 ${i % 2 ? 'alt' : ''}`}>
-            <div className="flex items-start gap-4">
-              <Check className="mt-1.5 shrink-0" width={28} />
-              <div>
-                <span className="type text-pencil">{r.n}</span>
-                <h3 className="h3 mt-1 text-[1.5rem] md:text-[1.7rem]">{r.title}</h3>
-                <p className="prose mt-2.5 text-[1.04rem]">{r.text}</p>
-              </div>
-            </div>
+      <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+        {hire.paths.map((p, i) => (
+          <article key={p.title} className={`card reveal flex flex-col px-6 py-7 md:px-9 md:py-9 ${i % 2 ? 'alt' : ''}`}>
+            <h3 className="h3 text-[1.7rem] md:text-[2rem]">{p.title}</h3>
+            <p className="prose mt-3 text-[1.06rem]">{p.text}</p>
+            <p className="hand mb-1.5 mt-5 text-[1.35rem] text-red">{p.proofLabel}</p>
+            <ul className="checks">
+              {p.proofs.map((l) => (
+                <li key={l.label}>
+                  {'to' in l ? (
+                    <a
+                      className="link"
+                      href={`#${l.to}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToId(l.to);
+                      }}
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
+                    <a className="link" href={l.href} target="_blank" rel="noreferrer">
+                      {l.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </article>
         ))}
       </div>
 
       <div className="relative mt-12 flex flex-col items-start gap-6 md:mt-16 md:flex-row md:items-center md:gap-10">
-        <p className="prose reveal max-w-[44rem] text-[1.12rem] md:text-[1.2rem]">{hire.roles}</p>
+        <div className="reveal">
+          <p className="prose m-0 max-w-[44rem] text-[1.12rem] md:text-[1.2rem]">{hire.roles}</p>
+          <a className="box is-red mt-6" href={asset(resumePath)} target="_blank" rel="noreferrer">
+            {hire.resume}
+          </a>
+        </div>
         <span ref={stamp} className="stamp shrink-0 md:ml-auto" style={{ opacity: 0 }}>
           {hire.stamp}
         </span>

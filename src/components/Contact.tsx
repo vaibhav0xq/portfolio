@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { asset, identity, resumePath } from '@/content/profile';
 import { contact } from '@/content/site';
 import { gsap, reducedMotion } from '@/lib/motion';
@@ -12,6 +12,13 @@ const PATH = 'M10 150 C 180 40, 360 250, 560 120 S 900 20, 1180 110';
 
 export function Contact() {
   const root = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(t);
+  }, [copied]);
 
   // The paper plane follows the dotted path as the last section scrolls in.
   useEffect(() => {
@@ -53,6 +60,11 @@ export function Contact() {
           </a>
           <p className="prose reveal mt-6 max-w-[34rem] text-[1.12rem]">{contact.text}</p>
           <div className="reveal mt-7 flex flex-wrap gap-3">
+            {'clipboard' in navigator && (
+              <button type="button" className="box" aria-live="polite" onClick={() => navigator.clipboard.writeText(identity.email).then(() => setCopied(true), () => setCopied(false))}>
+                {copied ? contact.copied : contact.copy}
+              </button>
+            )}
             <a href={identity.github} target="_blank" rel="noreferrer" className="box">
               github
             </a>
@@ -69,7 +81,10 @@ export function Contact() {
         </div>
 
         <footer className="mt-24 flex flex-col gap-4 border-t border-dashed border-ink/25 pb-8 pt-6 type text-[0.9rem] text-ink-2 md:mt-32 md:flex-row md:items-center md:justify-between">
-          <span>{contact.footer}</span>
+          <div className="max-w-[46rem]">
+            <span>{contact.footer}</span>
+            <p className="m-0 mt-1.5 text-[0.82rem]">{contact.independent}</p>
+          </div>
           <button
             type="button"
             onClick={scrollToTop}

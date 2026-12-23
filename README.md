@@ -6,10 +6,11 @@ Live: [vaibhav0xq.com](https://vaibhav0xq.com)
 
 ## What is on the page
 
-- Work: the Discord moderation role at Talus Labs with a board of screenshots from the community.
-- Projects: Kyro, LumenMarc, Suho and Turnstile, each with a screenshot, the stack and links.
-- About: the tools I use and the product or job each one came from.
-- Why hire me: plain reasons, written in first person.
+- Work: Kyro, the Arc India chapter and the Discord moderation role at Talus Labs, with a board of screenshots from the community.
+- Projects: Kyro, Turnstile, Clearbook, LumenMarc and Suho, each with a screenshot, the stack and links. Three have a demo video.
+- Try Kyro here: a live wallet check against the public Kyro API.
+- About: a short introduction and the tools I work with.
+- Hire me: two paths, developer or community moderator, each with proof on the page, plus the resume.
 - Contact: email, GitHub, LinkedIn and X, plus the resume as a PDF.
 
 ## Stack
@@ -28,6 +29,8 @@ Live: [vaibhav0xq.com](https://vaibhav0xq.com)
 - The projects shelf is pinned and scrolls sideways on wide screens. Below 900px or with reduced motion the cards stack vertically.
 - Every raster image goes through `src/components/Img.tsx`, which retries failed loads and draws a placeholder at the right aspect ratio if a file never arrives.
 - The phone menu and the lightbox trap focus, close on Escape and return focus to the element that opened them. Scrolling is locked with a counted lock so one overlay closing under another cannot unfreeze the page.
+- The live check calls `/kyro/decision/:wallet`, which `vercel.json` rewrites to the public Kyro API (Vite proxies the same path in development). Nothing is sent until the visitor presses the button.
+- The build writes the site copy into a `noscript` block and adds JSON-LD (`plainCopy` in `vite.config.ts`), so readers without JavaScript still get the content.
 - Copy lives in `src/content/`, not in components. `scripts/check-copy.mjs` enforces the house style: no em or en dashes, no comma before and/or, no emojis and no filler words.
 - The social card (`public/og.png`) is rendered from the same fonts, colours and hero copy by `scripts/og-card.mjs`, so it stays in step with the page. Run it again after changing the hero and bump the `?v=` on the image URLs in `index.html` so link previews refetch it.
 

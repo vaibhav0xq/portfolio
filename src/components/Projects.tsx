@@ -1,9 +1,10 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { asset, earlierBuilds, products, type Product } from '@/content/profile';
 import { projects } from '@/content/site';
 import { animateOnScroll, gsap, ScrollTrigger } from '@/lib/motion';
 import { Doodle } from './Doodle';
 import { Img } from './Img';
+import { Lightbox } from './Lightbox';
 import { Squiggle } from './Marks';
 
 const tilts = [-2, 1.6, -1.4, 1.8];
@@ -31,7 +32,9 @@ function Print({ p, i }: { p: Product; i: number }) {
   );
 }
 
-function Item({ p, i, total }: { p: Product; i: number; total: number }) {
+type ItemProps = { p: Product; i: number; total: number; onWatch: (p: Product, e: MouseEvent<HTMLButtonElement>) => void };
+
+function Item({ p, i, total, onWatch }: ItemProps) {
   return (
     <article className="rail-card" data-card>
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,50%)_minmax(0,50%)] md:gap-12">
@@ -46,14 +49,28 @@ function Item({ p, i, total }: { p: Product; i: number; total: number }) {
             <span className={`stamp !text-[0.8rem] !px-2.5 !py-1 ${p.status.startsWith('Live') ? '' : 'opacity-70'}`}>{p.status}</span>
           </div>
           <h3 className="h3 text-[2rem] md:text-[2.5rem]">{p.name}</h3>
-          <p className="prose mt-2 text-[1.08rem]">{p.tagline}</p>
-          <ul className="checks mt-4 text-[0.98rem]">
-            {p.points.map((pt) => (
-              <li key={pt}>{pt}</li>
+          <p className="type mt-1.5 text-[0.95rem] text-ink-2">{p.tagline}</p>
+          <div className="mt-4 grid gap-2.5 text-[1rem] leading-relaxed text-ink-2">
+            {p.what.map((t) => (
+              <p key={t} className="m-0">
+                {t}
+              </p>
             ))}
-          </ul>
+          </div>
+          <div className="aside mt-4">
+            <span className="hand block text-[1.3rem] text-red">{p.hard.label}</span>
+            <p className="m-0 mt-0.5 text-[0.98rem] leading-snug text-ink">{p.hard.text}</p>
+          </div>
           <p className="type mt-4 text-[0.88rem] text-pencil">stack: {p.stack.toLowerCase()}</p>
           <div className="mt-4 flex flex-wrap gap-2.5">
+            {p.video && (
+              <button type="button" className="box is-small is-red" onClick={(e) => onWatch(p, e)}>
+                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
+                  <path d="M1 1 L9 6 L1 11 Z" fill="currentColor" stroke="currentColor" strokeWidth={1.4} strokeLinejoin="round" />
+                </svg>
+                {projects.watch}, {p.video.length}
+              </button>
+            )}
             {p.links.map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="box is-small">
                 {l.label}
@@ -73,6 +90,17 @@ export function Projects() {
   const counter = useRef<HTMLSpanElement>(null);
   const bar = useRef<SVGPathElement>(null);
   const total = products.length;
+  const [watching, setWatching] = useState<Product | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+
+  const onWatch = useCallback((p: Product, e: MouseEvent<HTMLButtonElement>) => {
+    opener.current = e.currentTarget;
+    setWatching(p);
+  }, []);
+  const stopWatching = useCallback(() => {
+    setWatching(null);
+    opener.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     const el = stage.current;
@@ -153,7 +181,7 @@ export function Projects() {
         <div className="wrap">
           <div ref={track} className="rail-track reveal">
             {products.map((p, i) => (
-              <Item key={p.name} p={p} i={i} total={total} />
+              <Item key={p.name} p={p} i={i} total={total} onWatch={onWatch} />
             ))}
           </div>
         </div>
@@ -185,6 +213,10 @@ export function Projects() {
           <Squiggle className="hidden md:block" width={90} />
         </div>
       </div>
+
+      {watching?.video && (
+        <Lightbox video={watching.video.id} caption={watching.video.title} date={watching.video.length} closeLabel={projects.close} onClose={stopWatching} />
+      )}
     </div>
   );
 }

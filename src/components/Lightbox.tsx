@@ -5,8 +5,10 @@ import { lockScroll } from '@/lib/scroll-store';
 import { Img } from './Img';
 
 type Props = {
-  src: string;
-  alt: string;
+  src?: string;
+  alt?: string;
+  /** A YouTube id. Shown in place of the image. */
+  video?: string;
   width?: number;
   height?: number;
   caption: string;
@@ -16,10 +18,10 @@ type Props = {
 };
 
 /**
- * One screenshot at full size on a sheet of paper. Holds the page still, takes focus and closes
+ * One screenshot or demo video at full size on a sheet of paper. Holds the page still, takes focus and closes
  * on Escape or a click outside the print. The opener puts focus back where it was.
  */
-export function Lightbox({ src, alt, width, height, caption, date, closeLabel, onClose }: Props) {
+export function Lightbox({ src = '', alt = '', video, width, height, caption, date, closeLabel, onClose }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
@@ -44,7 +46,18 @@ export function Lightbox({ src, alt, width, height, caption, date, closeLabel, o
       </button>
       <figure className="print lightbox-print m-0" onClick={(e) => e.stopPropagation()}>
         <span className="tape tc" />
-        <Img src={src} alt={alt} width={width} height={height} />
+        {video ? (
+          <iframe
+            className="player"
+            src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`}
+            title={caption}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <Img src={src} alt={alt} width={width} height={height} />
+        )}
         <figcaption className="cap">
           {caption} <span>{date}</span>
         </figcaption>
