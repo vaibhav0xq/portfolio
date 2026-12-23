@@ -4,7 +4,6 @@ import type { DoodleName } from '@/components/Doodle';
 
 export const sections = [
   { id: 'projects', label: 'projects' },
-  { id: 'try', label: 'try kyro' },
   { id: 'work', label: 'work' },
   { id: 'about', label: 'about' },
   { id: 'hire', label: 'hire me' },
@@ -26,7 +25,7 @@ export const hero = {
     before: 'I moderated Discord at ',
     org: 'Talus Labs, Inc.',
     after:
-      ' for 14 months, helping members and keeping scams out. Since March 2026 I have been building my own products, from Solidity contracts to frontend. Kyro, my main one, is live on Arc mainnet and you can try it right here.',
+      ' for 14 months, helping members and keeping scams out. Since March 2026 I have been building my own products, from Solidity contracts to frontend. Kyro, my main one, is live on Arc mainnet.',
   },
   primary: 'see my projects',
   secondary: 'say hello',
@@ -113,7 +112,7 @@ type WorkRow = {
 };
 
 export const work = {
-  idx: '03 / experience',
+  idx: '02 / experience',
   title: 'Work',
   pen: 'three roles so far',
   rows: [
@@ -229,40 +228,8 @@ export const projects = {
   earlierText: 'Two smaller products from before Kyro. Both public on GitHub.',
 };
 
-// The live Kyro check. The verdict, the reasons and the limit come from the API as they are; this
-// is only the text around them.
-export const tryKyro = {
-  idx: '02 / try it',
-  title: 'Try Kyro here',
-  pen: 'this one is real',
-  text: 'Paste any wallet and pick what you want to do. This runs on Kyro public API, same one apps and agents call before sending money.',
-  label: 'wallet address',
-  placeholder: '0x...',
-  useCaseLabel: 'use case',
-  useCases: ['payment', 'escrow', 'lending', 'marketplace'],
-  submit: 'check wallet',
-  busy: 'checking',
-  sample: 'no wallet at hand? use docs example',
-  sampleWallet: '0x1234567890abcdef1234567890abcdef12345678',
-  emptyNote: 'your verdict lands here',
-  empty: 'You get allow, caution or block, plus reasons. Wallets with little history get caution, because missing evidence is not proof of risk.',
-  limit: 'suggested limit',
-  score: 'identity score',
-  reasons: 'why',
-  noReasons: 'No findings against this wallet.',
-  advisory: 'Advisory only. Kyro never holds funds and never asks for signatures here.',
-  full: 'open full check page',
-  fullHref: 'https://www.thekyro.co/check',
-  errors: {
-    invalid: 'Check that address. It should be 0x plus 40 characters.',
-    limited: 'Too many checks in one minute. Wait a little and try again.',
-    missing: 'Kyro has no record for this wallet yet.',
-    failed: 'That check did not go through. Try again or use full check page.',
-  },
-};
-
 export const about = {
-  idx: '04 / about',
+  idx: '03 / about',
   title: 'About',
   pen: 'short version',
   text: [
@@ -298,7 +265,7 @@ type HirePath = {
 };
 
 export const hire = {
-  idx: '05 / hire me',
+  idx: '04 / hire me',
   title: 'Who are you looking for?',
   pen: 'I have done both jobs',
   paths: [
@@ -307,7 +274,7 @@ export const hire = {
       text: 'I build everything from contracts and data to API, frontend and deploy. Five of my products are live, with code on GitHub.',
       proofLabel: 'see for yourself',
       proofs: [
-        { label: 'check any wallet with Kyro', to: 'try' },
+        { label: 'check any wallet with Kyro', href: 'https://www.thekyro.co/check' },
         { label: 'watch product demos', to: 'projects' },
         { label: 'read Turnstile code', href: 'https://github.com/vaibhav0xq/turnstile' },
       ],
@@ -341,7 +308,6 @@ export const sumi = {
   places: {
     top: 'hi. glad you came by.',
     projects: 'pick one you like.',
-    try: 'curious? try any wallet.',
     work: 'let me tidy up here.',
     about: 'konnichiwa. nice to meet you.',
     hire: 'maybe he can help.',
@@ -357,7 +323,6 @@ export const sumi = {
   idle: ['no rush. look around.', 'nice to have you here.', 'good day to build something.'],
   spam: 'spam link',
   cut: 'much better.',
-  verdicts: { allow: 'looks good.', caution: 'go slow with this one.', block: 'better not send here.' },
 };
 
 /** Shown in place of any image that would not load. */
@@ -367,7 +332,7 @@ export const missing = {
 };
 
 export const contact = {
-  idx: '06 / contact',
+  idx: '05 / contact',
   title: 'Say hello',
   pen: 'always happy to talk',
   text: 'Email is fastest. On Discord and Telegram I am vaibhav_0xq.',

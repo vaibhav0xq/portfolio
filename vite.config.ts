@@ -54,15 +54,6 @@ function plainCopy(): Plugin {
   };
 }
 
-// The same path vercel.json rewrites in production. Kyro sends no CORS headers, so the browser cannot call it directly.
-const proxy = {
-  '/kyro/decision': {
-    target: 'https://www.thekyro.co',
-    changeOrigin: true,
-    rewrite: (p: string) => p.replace('/kyro/decision', '/api/v1/decision'),
-  },
-};
-
 export default defineConfig({
   base,
   root: import.meta.dirname,
@@ -90,11 +81,9 @@ export default defineConfig({
     host: true,
     // The dev server may sit behind a proxy or a tunnel.
     allowedHosts: true,
-    proxy,
   },
   preview: {
     port,
-    proxy,
     host: true,
     allowedHosts: true,
   },

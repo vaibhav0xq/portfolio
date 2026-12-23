@@ -391,52 +391,6 @@
     user-select: none;
   }
 
-  /* Live Kyro check */
-  .field {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    font-family: var(--font-type);
-    font-size: 1rem;
-    color: var(--color-ink);
-    background: var(--color-paper);
-    border: 1.5px solid var(--color-ink);
-    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
-  }
-  .field::placeholder {
-    color: var(--color-ink-2);
-  }
-  .pick {
-    padding: 0.35rem 0.75rem;
-    font-family: var(--font-type);
-    font-size: 0.9rem;
-    color: var(--color-ink-2);
-    border: 1.5px dashed rgba(29, 26, 22, 0.35);
-    border-radius: 8px;
-  }
-  .pick:hover {
-    border-color: var(--color-ink);
-    color: var(--color-ink);
-  }
-  .pick[aria-pressed='true'] {
-    color: var(--color-red-2);
-    border: 1.5px solid var(--color-red);
-  }
-  .slip {
-    position: relative;
-    min-height: 23rem;
-    padding: 2.2rem 1.6rem 1.4rem;
-    background: var(--color-card);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 14px 30px rgba(40, 30, 10, 0.18), 0 40px 60px rgba(40, 30, 10, 0.1);
-  }
-  .stamp.is-allow {
-    color: #2f6b45;
-    border-color: #2f6b45;
-  }
-  .stamp.is-caution {
-    color: #96610a;
-    border-color: #96610a;
-  }
-
   /* Demo player in the lightbox */
   .player {
     display: block;
@@ -507,17 +461,8 @@
   .sumi-sign > * {
     display: none;
   }
-  .sumi-sign[data-kind='allow'] :is(.s-pole, .s-allow),
-  .sumi-sign[data-kind='caution'] :is(.s-pole, .s-caution),
-  .sumi-sign[data-kind='block'] :is(.s-pole, .s-block),
   .sumi-sign[data-kind='mail'] .s-mail {
     display: inline;
-  }
-  /* The drawing is mirrored when he turns; the check mark must not be. */
-  .is-left .s-allow path {
-    transform: scaleX(-1);
-    transform-box: fill-box;
-    transform-origin: center;
   }
   .sumi-zzz text {
     opacity: 0;

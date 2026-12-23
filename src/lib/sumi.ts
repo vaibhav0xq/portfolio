@@ -1,6 +1,5 @@
 import { sumi as copy } from '@/content/site';
 import { gsap } from './motion';
-import { verdictEvent, type Verdict } from './sumi-store';
 
 /*
  * Sumi, a small ronin whose sword is a red pen. He walks along the top edges of cards, prints and pen
@@ -19,7 +18,7 @@ export type SumiParts = {
   scrap: HTMLElement;
 };
 
-const PERCHES = '[data-perch], .card, .print:not(.is-small), .slip';
+const PERCHES = '[data-perch], .card, .print:not(.is-small)';
 const NAV = 60;
 const GRAVITY = 2300;
 const SWING = 0.5;
@@ -79,7 +78,6 @@ export function startSumi(parts: SumiParts) {
   let jump = { t: 0, d: 0.6, sx: 0, sy: 0, lift: 80 };
   let signFor = 0;
   let signOn: HTMLElement | null = null; // the one place where what he holds makes sense
-  let news: { verdict: Verdict; until: number } | null = null; // an answer he has not reached yet
   let started = false;
   let out = false;
   // The projects shelf slides sideways under him while the page is scrolled.
@@ -188,7 +186,7 @@ export function startSumi(parts: SumiParts) {
   }
 
   /** What he holds belongs to one spot. Leaving that spot puts it away. */
-  function hold(kind: Verdict | 'mail', on: HTMLElement) {
+  function hold(kind: 'mail', on: HTMLElement) {
     sign.setAttribute('data-kind', kind);
     signFor = 9;
     signOn = on;
@@ -198,13 +196,6 @@ export function startSumi(parts: SumiParts) {
     sign.setAttribute('data-kind', '');
     signFor = 0;
     signOn = null;
-  }
-
-  function announce(verdict: Verdict, slip: HTMLElement) {
-    news = null;
-    greeted.add('try');
-    hold(verdict, slip);
-    talk(copy.verdicts[verdict], 3.6);
   }
 
   /** Steps out while there is no clear spot for him. He comes back by umbrella. */
@@ -234,8 +225,7 @@ export function startSumi(parts: SumiParts) {
     stay = rand(8, 13);
     setMode('idle');
     timer = rand(0.3, 0.8);
-    if (news && e.el.classList.contains('slip')) announce(news.verdict, e.el);
-    else greet(e.el);
+    greet(e.el);
   }
 
   function greet(el: HTMLElement) {
@@ -412,34 +402,6 @@ export function startSumi(parts: SumiParts) {
   const onScroll = () => {
     lastActive = clock;
   };
-  const onVerdict = (e: Event) => {
-    const verdict = (e as CustomEvent<Verdict | null>).detail;
-    if (signOn?.classList.contains('slip')) {
-      putAway();
-      hush();
-    }
-    // He carries the answer to the slip himself. If he cannot get there soon, it is old news.
-    news = verdict && { verdict, until: clock + 6 };
-  };
-
-  function deliver() {
-    if (!news) return false;
-    if (clock > news.until) {
-      news = null;
-      return false;
-    }
-    const slip = layer.querySelector<HTMLElement>('.slip');
-    if (!slip) return false;
-    if (edge?.el === slip) {
-      announce(news.verdict, slip);
-      return true;
-    }
-    const target = edgeOf(slip);
-    if (!usable(target) || !seen(slip)) return false;
-    goTo(target, target.x0 + (target.x1 - target.x0) * 0.25);
-    return true;
-  }
-
   function fall(dt: number) {
     const before = y;
     vy += GRAVITY * dt;
@@ -476,7 +438,6 @@ export function startSumi(parts: SumiParts) {
   }
 
   function onEdge(dt: number) {
-    if (mode !== 'hide' && deliver()) return;
     if (!edge) {
       timer -= dt;
       if (timer <= 0 && !move()) timer = 0.5;
@@ -772,7 +733,6 @@ export function startSumi(parts: SumiParts) {
 
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener(verdictEvent, onVerdict);
   root.addEventListener('pointerdown', onDown);
   root.addEventListener('pointerup', onUp);
   root.addEventListener('pointercancel', onUp);
@@ -782,7 +742,6 @@ export function startSumi(parts: SumiParts) {
     gsap.ticker.remove(tick);
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('scroll', onScroll);
-    window.removeEventListener(verdictEvent, onVerdict);
     root.removeEventListener('pointerdown', onDown);
     root.removeEventListener('pointerup', onUp);
     root.removeEventListener('pointercancel', onUp);
