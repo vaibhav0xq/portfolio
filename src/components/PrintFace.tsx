@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { HeroPrint } from '@/content/site';
-import { FACE_RATIO, loadPrintFonts, paintFace } from '@/scene/faces';
+import { FACE_RATIO, loadPrintAssets, paintFace } from '@/scene/faces';
 
 /** The page of one hero print, drawn on a canvas at whatever width the print gets. */
 export function PrintFace({ item }: { item: HeroPrint }) {
@@ -27,7 +27,7 @@ export function PrintFace({ item }: { item: HeroPrint }) {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(paint);
     });
-    loadPrintFonts().then(() => {
+    loadPrintAssets().then(() => {
       if (!alive) return;
       paint();
       ro.observe(canvas);

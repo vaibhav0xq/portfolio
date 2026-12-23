@@ -237,7 +237,7 @@ export function startSumi(parts: SumiParts) {
       wave = id === 'top' || id === 'contact' ? 2.4 : 0;
       if (id === 'contact') hold('mail', el);
     }
-    if (id === 'work' && spam.state === 'waiting' && el.classList.contains('card')) dropSpam(el);
+    if (id === 'community' && spam.state === 'waiting' && el.classList.contains('card')) dropSpam(el);
   }
 
   function dropSpam(el: HTMLElement) {

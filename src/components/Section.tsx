@@ -3,7 +3,7 @@ import { animateOnScroll } from '@/lib/motion';
 
 type Props = {
   id: string;
-  idx: string;
+  idx?: string;
   title: string;
   pen?: string;
   children: ReactNode;
@@ -27,7 +27,7 @@ export function Section({ id, idx, title, pen, children, className = '', label }
   return (
     <section ref={root} id={id} className={`wrap ${className}`} aria-label={label ?? title}>
       <div className="sec-head">
-        <span className="idx reveal">{idx}</span>
+        {idx && <span className="idx reveal">{idx}</span>}
         <h2 className="h2 reveal">{title}</h2>
         {pen && <span className="pen reveal">{pen}</span>}
       </div>

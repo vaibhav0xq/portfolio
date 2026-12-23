@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { hero, type HeroPrint } from '@/content/site';
 import { PRINT_ANCHOR_ID } from '@/components/Hero';
 import { gsap, reducedMotion } from '@/lib/motion';
-import { FACE_RATIO, loadPrintFonts, paintCaption, paintFace } from './faces';
+import { FACE_RATIO, loadPrintAssets, paintCaption, paintFace } from './faces';
 
 /*
  * The hero prints are real paper in WebGL: thin boxes with a page drawn on the front, tape on the
@@ -16,9 +16,9 @@ import { FACE_RATIO, loadPrintFonts, paintCaption, paintFace } from './faces';
 type Layout = { x: number; y: number; w: number; rot: number; z: number; tape: 'corners' | 'top' };
 
 const layouts: Layout[] = [
-  { x: -0.06, y: 0.13, w: 0.6, rot: -3.5, z: 2, tape: 'corners' },
-  { x: 0.52, y: 0, w: 0.5, rot: 4, z: 1, tape: 'top' },
-  { x: 0.52, y: 0.6, w: 0.46, rot: -2, z: 3, tape: 'top' },
+  { x: -0.07, y: 0.02, w: 0.49, rot: -3, z: 1, tape: 'top' },
+  { x: 0.45, y: 0.12, w: 0.57, rot: 2.5, z: 2, tape: 'corners' },
+  { x: -0.08, y: 0.5, w: 0.51, rot: -1.5, z: 3, tape: 'top' },
 ];
 
 const PAD = 10;
@@ -98,7 +98,7 @@ function PrintsScene({ anchor, revealed, onReady }: SceneProps) {
   // The pages are text, so the pen and typewriter fonts must be in before the first paint.
   useEffect(() => {
     let alive = true;
-    loadPrintFonts().then(() => {
+    loadPrintAssets().then(() => {
       if (alive) setFontsReady(true);
     });
     return () => {

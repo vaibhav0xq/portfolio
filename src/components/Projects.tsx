@@ -48,7 +48,7 @@ function Item({ p, i, total, onWatch }: ItemProps) {
             </span>
             <span className={`stamp !text-[0.8rem] !px-2.5 !py-1 ${p.status.startsWith('Live') ? '' : 'opacity-70'}`}>{p.status}</span>
           </div>
-          <h3 className="h3 text-[2rem] md:text-[2.5rem]">{p.name}</h3>
+          <h4 className="h3 text-[2rem] md:text-[2.5rem]">{p.name}</h4>
           <p className="type mt-1.5 text-[0.95rem] text-ink-2">{p.tagline}</p>
           <div className="mt-4 grid gap-2.5 text-[1rem] leading-relaxed text-ink-2">
             {p.what.map((t) => (
@@ -170,11 +170,11 @@ export function Projects() {
 
   return (
     <div ref={root}>
-      <section ref={stage} id="projects" className="relative overflow-x-clip pt-14 md:flex md:min-h-svh md:flex-col md:pb-8 md:pt-24" aria-label={projects.title}>
+      <section ref={stage} id="projects" className="relative overflow-x-clip pt-4 md:flex md:min-h-svh md:flex-col md:pb-8 md:pt-24" aria-label={projects.title}>
         <div className="wrap">
           <div className="sec-head !mb-8">
             <span className="idx reveal">{projects.idx}</span>
-            <h2 className="h2 reveal">{projects.title}</h2>
+            <h3 className="h2 is-sub reveal">{projects.title}</h3>
             <span className="pen reveal">{projects.pen}</span>
           </div>
         </div>

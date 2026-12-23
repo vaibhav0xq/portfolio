@@ -41,7 +41,7 @@ export function Contact() {
 
   return (
     <div ref={root} className="relative">
-      <Section id="contact" idx={contact.idx} title={contact.title} pen={contact.pen} className="pt-24 md:pt-32">
+      <Section id="contact" title={contact.title} pen={contact.pen} className="pt-28 md:pt-40">
         <div className="relative">
           <svg className="pointer-events-none absolute -top-16 left-0 hidden w-full md:block" viewBox="0 0 1200 260" fill="none" aria-hidden>
             <path data-path d={PATH} stroke="rgba(29,26,22,0.35)" strokeWidth={1.6} strokeDasharray="2 9" strokeLinecap="round" />
@@ -84,8 +84,7 @@ export function Contact() {
         <footer data-perch className="mt-24 flex flex-col gap-4 border-t border-dashed border-ink/25 pb-8 pt-6 type text-[0.9rem] text-ink-2 md:mt-32 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[46rem]">
             <span>{contact.footer}</span>
-            <p className="m-0 mt-1.5 text-[0.82rem]">{contact.independent}</p>
-            <SumiToggle className="mt-2 text-[0.82rem]" />
+            <SumiToggle className="mt-2 block text-[0.82rem]" />
           </div>
           <button
             type="button"

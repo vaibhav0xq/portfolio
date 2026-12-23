@@ -1,14 +1,19 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { About } from '@/components/About';
 import { Sumi } from '@/components/Sumi';
+import { ChapterHead } from '@/components/Chapter';
+import { Community } from '@/components/Community';
 import { Contact } from '@/components/Contact';
+import { Creator } from '@/components/Creator';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Hero } from '@/components/Hero';
 import { Hire } from '@/components/Hire';
 import { Nav } from '@/components/Nav';
 import { Preloader } from '@/components/Preloader';
 import { Projects } from '@/components/Projects';
-import { Work } from '@/components/Work';
+import { Rebuild } from '@/components/Rebuild';
+import { Tools } from '@/components/Tools';
+import { chapters } from '@/content/site';
 import { createSmoothScroll, ScrollTrigger } from '@/lib/motion';
 import { lockScroll, setLenis } from '@/lib/scroll-store';
 
@@ -97,8 +102,14 @@ export default function App() {
         <Nav />
         <main>
           <Hero revealed={revealed} printsLive={showScene && prints === 'live'} />
-          <Projects />
-          <Work />
+          <Community />
+          <section id="builder" className="chapter" aria-label={chapters.builder.label}>
+            <ChapterHead {...chapters.builder} />
+            <Projects />
+            <Rebuild />
+            <Tools />
+          </section>
+          <Creator />
           <About />
           <Hire />
           <Contact />

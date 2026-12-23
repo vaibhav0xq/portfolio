@@ -1,4 +1,5 @@
-import type { HeroPrint } from '@/content/site';
+import { asset } from '@/content/profile';
+import { hero, type HeroPrint } from '@/content/site';
 
 /*
  * The faces of the hero prints, drawn on a 2D canvas. Everything is laid out on a 280 unit wide
@@ -12,7 +13,7 @@ export const REF = 280;
 /** Height over width of each face. */
 export const FACE_RATIO: Record<HeroPrint['kind'], number> = {
   code: 0.9,
-  sketch: 0.86,
+  still: 0.5625,
   note: 0.6,
 };
 
@@ -22,8 +23,17 @@ const RED = '#d13b2c';
 const HAND = '"Caveat Variable", cursive';
 const TYPE = '"Courier Prime", "Courier New", monospace';
 
-export function loadPrintFonts() {
+const stills = new Map<string, HTMLImageElement>();
+
+/** Fonts and pictures the faces are painted with. A picture that will not load leaves plain paper. */
+export function loadPrintAssets() {
   return Promise.all([
+    ...hero.prints.flatMap((p) => {
+      if (p.kind !== 'still' || stills.has(p.src)) return [];
+      const img = new Image();
+      img.src = asset(p.src);
+      return [img.decode().then(() => void stills.set(p.src, img), () => {})];
+    }),
     document.fonts.load(`500 20px ${HAND}`).catch(() => []),
     document.fonts.load(`12.5px ${TYPE}`).catch(() => []),
   ]);
@@ -59,15 +69,6 @@ function stroke(pen: Pen, x1: number, y1: number, x2: number, y2: number, amp = 
   ctx.stroke();
 }
 
-/** A box drawn as four strokes, corners slightly overshot the way a quick sketch does. */
-function box(pen: Pen, x: number, y: number, w: number, h: number) {
-  const o = 1.2;
-  stroke(pen, x - o, y, x + w + o, y);
-  stroke(pen, x + w, y - o, x + w, y + h + o);
-  stroke(pen, x + w + o, y + h, x - o, y + h);
-  stroke(pen, x, y + h + o, x, y - o);
-}
-
 function arrow(pen: Pen, x1: number, y1: number, x2: number, y2: number) {
   stroke(pen, x1, y1, x2, y2);
   const a = Math.atan2(y2 - y1, x2 - x1);
@@ -100,12 +101,6 @@ function penStyle(ctx: CanvasRenderingContext2D, width = 1.5) {
   ctx.lineJoin = 'round';
 }
 
-function centered(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, w: number) {
-  ctx.textAlign = 'center';
-  ctx.fillText(text, x + w / 2, y);
-  ctx.textAlign = 'left';
-}
-
 function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
   const words = text.split(' ');
   const lines: string[] = [];
@@ -121,16 +116,6 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
   }
   if (line) lines.push(line);
   return lines;
-}
-
-/** Faint dotted grid, the same paper as the site, for pages torn from the notebook. */
-function dots(ctx: CanvasRenderingContext2D, w: number, h: number, step: number) {
-  ctx.fillStyle = 'rgba(40, 30, 10, 0.16)';
-  for (let y = step; y < h; y += step) {
-    for (let x = step; x < w; x += step) {
-      ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
-    }
-  }
 }
 
 function paintCode(ctx: CanvasRenderingContext2D, item: Extract<HeroPrint, { kind: 'code' }>, h: number) {
@@ -161,46 +146,25 @@ function paintCode(ctx: CanvasRenderingContext2D, item: Extract<HeroPrint, { kin
   arrow(pen, noteX + 24, noteY - 13, cx + 6, cy + 12);
 }
 
-function paintSketch(ctx: CanvasRenderingContext2D, item: Extract<HeroPrint, { kind: 'sketch' }>, h: number) {
-  ctx.fillStyle = '#f7f2e8';
+/** A frame of a video with a play button drawn on it. */
+function paintStill(ctx: CanvasRenderingContext2D, item: Extract<HeroPrint, { kind: 'still' }>, h: number) {
+  ctx.fillStyle = '#1b1916';
   ctx.fillRect(0, 0, REF, h);
-  dots(ctx, REF, h, 14);
-  const pen = { ctx, rand: rng(3) };
-  penStyle(ctx, 1.5);
-  const L = item.labels;
-
-  const nodes = {
-    sources: { x: 14, y: 16, w: 122, h: 30 },
-    attest: { x: 160, y: 16, w: 106, h: 30 },
-    indexer: { x: 14, y: 74, w: 96, h: 30 },
-    api: { x: 84, y: 134, w: 118, h: 32 },
-  };
-  const outs = [14, 101, 188].map((x) => ({ x, y: 200, w: 78, h: 26 }));
-
-  Object.values(nodes).forEach((n) => box(pen, n.x, n.y, n.w, n.h));
-  outs.forEach((n) => box(pen, n.x, n.y, n.w, n.h));
-
-  const { sources, attest, indexer, api } = nodes;
-  arrow(pen, sources.x + sources.w / 2 - 12, sources.y + sources.h, indexer.x + indexer.w / 2, indexer.y - 1);
-  arrow(pen, indexer.x + indexer.w / 2, indexer.y + indexer.h, api.x + 36, api.y - 1);
-  arrow(pen, attest.x + attest.w / 2, attest.y + attest.h, api.x + api.w - 30, api.y - 1);
-  outs.forEach((o) => arrow(pen, api.x + api.w / 2, api.y + api.h, o.x + o.w / 2, o.y - 1));
-
-  ctx.fillStyle = INK;
-  ctx.font = `500 14.5px ${HAND}`;
-  ctx.textBaseline = 'alphabetic';
-  centered(ctx, L.sources, sources.x, sources.y + 20, sources.w);
-  centered(ctx, L.attest, attest.x, attest.y + 20, attest.w);
-  centered(ctx, L.indexer, indexer.x, indexer.y + 20, indexer.w);
-  centered(ctx, L.api, api.x, api.y + 21, api.w);
-  ctx.font = `500 13.5px ${HAND}`;
-  outs.forEach((o, i) => centered(ctx, L.outs[i] ?? '', o.x, o.y + 18, o.w));
-
-  // The verdict, noted beside the api box with a short tick from it.
+  const img = stills.get(item.src);
+  if (img) ctx.drawImage(img, 0, 0, REF, h);
+  const x = REF - 34;
+  const y = h - 30;
   ctx.fillStyle = RED;
-  ctx.font = `500 13px ${HAND}`;
-  L.verdict.forEach((line, i) => ctx.fillText(line, api.x + api.w + 10, api.y + 10 + i * 14));
-  stroke(pen, api.x + api.w + 1, api.y + api.h / 2, api.x + api.w + 7, api.y + api.h / 2, 0.3);
+  ctx.beginPath();
+  ctx.arc(x, y, 17, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fff5f0';
+  ctx.beginPath();
+  ctx.moveTo(x - 5, y - 8);
+  ctx.lineTo(x + 9, y);
+  ctx.lineTo(x - 5, y + 8);
+  ctx.closePath();
+  ctx.fill();
 }
 
 function paintNote(ctx: CanvasRenderingContext2D, item: Extract<HeroPrint, { kind: 'note' }>, h: number) {
@@ -251,7 +215,7 @@ export function paintFace(ctx: CanvasRenderingContext2D, item: HeroPrint, w: num
   ctx.scale(s, s);
   const ph = h / s;
   if (item.kind === 'code') paintCode(ctx, item, ph);
-  else if (item.kind === 'sketch') paintSketch(ctx, item, ph);
+  else if (item.kind === 'still') paintStill(ctx, item, ph);
   else paintNote(ctx, item, ph);
   ctx.restore();
 }
