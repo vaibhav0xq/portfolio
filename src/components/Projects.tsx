@@ -146,7 +146,7 @@ export function Projects() {
         return ScrollTrigger.create({
           trigger: card,
           containerAnimation: tween,
-          start: 'left 80%',
+          start: 'left 92%',
           once: true,
           onEnter: () => {
             gsap.to(print, { autoAlpha: 1, y: 0, rotate: 0, duration: 0.9, ease: 'power3.out' });
@@ -187,7 +187,7 @@ export function Projects() {
         </div>
         <div className="wrap mt-6 hidden items-center gap-6 md:flex motion-reduce:!hidden">
           <span className="type text-pencil">{projects.hint}</span>
-          <svg data-perch className="h-3 flex-1 overflow-visible" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden>
+          <svg data-perch="spare" className="h-3 flex-1 overflow-visible" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden>
             <path d="M2 7 C 100 3, 200 10, 300 6 S 500 4, 598 7" fill="none" stroke="rgba(29,26,22,0.18)" strokeWidth={2} strokeLinecap="round" />
             <path ref={bar} pathLength={1} d="M2 7 C 100 3, 200 10, 300 6 S 500 4, 598 7" fill="none" stroke="var(--color-red)" strokeWidth={2.4} strokeLinecap="round" style={{ strokeDasharray: 1, strokeDashoffset: 1 }} />
           </svg>

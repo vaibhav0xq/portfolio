@@ -82,6 +82,10 @@ export function startSumi(parts: SumiParts) {
   let news: { verdict: Verdict; until: number } | null = null; // an answer he has not reached yet
   let started = false;
   let out = false;
+  // The projects shelf slides sideways under him while the page is scrolled.
+  const shelf = { el: null as HTMLElement | null, left: 0, v: 0 };
+  let turn = 0; // degrees left in a somersault
+  let angle = 0;
   const greeted = new Set<string>();
   const pointer = { x: -999, y: -999, vx: 0, near: false, t: 0 };
   const grab = { on: false, moved: false, dx: 0, dy: 0, sx: 0, sy: 0, id: 0 };
@@ -280,6 +284,60 @@ export function startSumi(parts: SumiParts) {
     setMode('jump');
   }
 
+  const onShelf = (el?: HTMLElement | null) => !!el?.closest('.rail-track') && window.innerWidth >= 900;
+
+  /** How fast the photo under him slides, in pixels a second. */
+  function feelShelf(el: HTMLElement, left: number, dt: number) {
+    const v = shelf.el === el ? (left - shelf.left) / dt : 0;
+    shelf.v += (v - shelf.v) * Math.min(1, dt * 14);
+    shelf.el = el;
+    shelf.left = left;
+  }
+
+  /** The photo to be on while the shelf slides: the one with the most time left on screen. */
+  function nextPhoto(dir: number, not?: HTMLElement) {
+    const vw = window.innerWidth;
+    const want = dir < 0 ? vw * 0.68 : vw * 0.32;
+    const spot = (e: Edge) => clamp(want, e.x0 + 12, e.x1 - 12);
+    return perches()
+      .filter((e) => e.el !== not && onShelf(e.el))
+      .map((e) => ({ e, at: spot(e) }))
+      .filter(({ at }) => at > 70 && at < vw - 70)
+      .sort((a, b) => Math.abs(a.at - want) - Math.abs(b.at - want))[0];
+  }
+
+  function leap(e: Edge, toX: number) {
+    const far = Math.abs(toX - x);
+    goTo(e, toX);
+    if (mode !== 'jump') return;
+    jump.d = clamp(far / 900, 0.55, 0.95);
+    jump.lift = clamp(far * 0.2, 80, Math.max(90, Math.min(190, y - NAV - H - 20)));
+    if (far > 330) turn = 360;
+  }
+
+  /** While the shelf slides he runs against it, then leaps to the next photo before his own is gone. */
+  function ride(dt: number, e: Edge, left: number) {
+    const vw = window.innerWidth;
+    const dir = Math.sign(shelf.v);
+    const fast = Math.abs(shelf.v);
+    if (fast < 40 || mode === 'hide') return false;
+    const room = dir < 0 ? x : vw - x; // distance to the side he is being carried to
+    if (room > vw * 0.55) return false;
+    const next = nextPhoto(dir, e.el);
+    const end = dir < 0 ? e.x1 - x : x - e.x0;
+    if (next && (dir < 0 ? next.at > x + 120 : next.at < x - 120) && (room < clamp(130 + fast * 0.22, 130, vw * 0.34) || end < 8)) {
+      leap(next.e, next.at);
+      return true;
+    }
+    face = -dir;
+    if (mode !== 'walk') setMode('walk');
+    speed = clamp(fast * 0.8, 90, 300);
+    timer = Math.max(timer, 0.35);
+    u = clamp(x + face * speed * dt, e.x0, e.x1) - left;
+    step += (speed * dt) / 8;
+    return true;
+  }
+
   /** Looks for somewhere else to stand. Returns false when nothing suitable is on screen. */
   function move() {
     const list = choices();
@@ -429,6 +487,8 @@ export function startSumi(parts: SumiParts) {
     const left = e.el.getBoundingClientRect().left;
     x = left + u;
     y = e.y(x);
+    feelShelf(e.el, left, dt);
+    if (onShelf(e.el) && usable(e) && ride(dt, e, left)) return;
     // The page moved on: follow it. A short grace keeps him from hopping on every small scroll.
     if (!usable(e) || x < 4 || x > window.innerWidth - 4) {
       away += dt;
@@ -622,7 +682,15 @@ export function startSumi(parts: SumiParts) {
     pupils.setAttribute('transform', `translate(${look[0].toFixed(2)} ${look[1].toFixed(2)})`);
 
     svg.classList.toggle('is-left', face < 0);
-    const sway = mode === 'chute' ? Math.sin(clock * 2.6) * 9 : mode === 'drag' ? clamp(vx * -0.02, -32, 32) : spin;
+    // A somersault on the long leaps, turning around his middle.
+    if (mode !== 'jump') turn = angle = 0;
+    else if (turn > 0) {
+      const by = Math.min(turn, (400 / jump.d) * dt);
+      turn -= by;
+      angle += by * face;
+    }
+    svg.style.transformOrigin = mode === 'jump' || mode === 'fall' ? '50% 55%' : '50% 100%';
+    const sway = mode === 'jump' ? angle : mode === 'chute' ? Math.sin(clock * 2.6) * 9 : mode === 'drag' ? clamp(vx * -0.02, -32, 32) : spin;
     const top = layer.getBoundingClientRect().top;
     root.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - top).toFixed(1)}px, 0)`;
     svg.style.transform = `translate(-50%, -100%) rotate(${sway.toFixed(1)}deg) scaleX(${face})`;
@@ -660,8 +728,26 @@ export function startSumi(parts: SumiParts) {
     else if ((mode === 'jump' || mode === 'chute') && edge) {
       const e = edgeOf(edge.el);
       edge = e;
-      const tx = e.el.getBoundingClientRect().left + u;
+      let tx = e.el.getBoundingClientRect().left + u;
       const ty = e.y(tx);
+      if (mode === 'jump' && onShelf(e.el)) {
+        // The shelf kept moving while he was in the air. Aim for a photo that is still there.
+        feelShelf(e.el, tx - u, dt);
+        const side = window.innerWidth;
+        if (tx < 60 || tx > side - 60) {
+          const next = nextPhoto(tx < 60 ? -1 : 1, e.el);
+          if (next) {
+            const keep = jump.lift * 0.5;
+            edge = next.e;
+            u = next.at - next.e.el.getBoundingClientRect().left;
+            face = next.at >= x ? 1 : -1;
+            jump = { t: 0, d: clamp(Math.abs(next.at - x) / 1000, 0.35, 0.75), sx: x, sy: y, lift: keep };
+            draw(dt);
+            return;
+          }
+          tx = clamp(tx, 40, side - 40);
+        }
+      }
       if (mode === 'jump') {
         jump.t = Math.min(1, jump.t + dt / jump.d);
         const k = jump.t;
