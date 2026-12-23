@@ -2,9 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "outputDirectory": "dist/public",
-  "rewrites": [
-    { "source": "/kyro/decision/:wallet", "destination": "https://www.thekyro.co/api/v1/decision/:wallet" }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",

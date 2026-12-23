@@ -103,19 +103,6 @@ export function Sumi({ ready }: { ready: boolean }) {
               <path d="M8 43 C22 52 98 52 112 43" fill="none" {...line} />
             </g>
           <g data-b="sign" className="sumi-sign" transform="translate(98 88)">
-            <path className="s-pole" d="M0 5 L24 -40" stroke={INK} strokeWidth={3.4} strokeLinecap="round" />
-            <g className="s-allow" transform="translate(23 2)">
-              <circle cx={7} cy={-60} r={19} fill={CARD} stroke="#2f6b45" strokeWidth={4} />
-              <path d="M-2.5 -60 L4.5 -52 L17 -69" fill="none" stroke="#2f6b45" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
-            </g>
-            <g className="s-caution" transform="translate(23 2)">
-              <path d="M7 -83 L29 -45 L-15 -45 Z" fill={CARD} stroke="#96610a" strokeWidth={4} strokeLinejoin="round" />
-              <path d="M7 -70 L7 -59 M7 -52.5 L7 -52" stroke="#96610a" strokeWidth={5} strokeLinecap="round" />
-            </g>
-            <g className="s-block" transform="translate(23 2)">
-              <circle cx={7} cy={-60} r={19} fill={RED} stroke={CARD} strokeWidth={3} />
-              <path d="M-4 -60 L18 -60" stroke={CARD} strokeWidth={7} strokeLinecap="round" />
-            </g>
             <g className="s-mail" strokeLinejoin="round">
               <path d="M-10 -14 L22 -18 L24 5 L-8 9 Z" fill={CARD} stroke={INK} strokeWidth={2.8} />
               <path d="M-10 -14 L8 -2 L22 -18" fill="none" stroke={RED} strokeWidth={2.8} />

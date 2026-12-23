@@ -8,7 +8,6 @@ import { Hire } from '@/components/Hire';
 import { Nav } from '@/components/Nav';
 import { Preloader } from '@/components/Preloader';
 import { Projects } from '@/components/Projects';
-import { TryKyro } from '@/components/TryKyro';
 import { Work } from '@/components/Work';
 import { createSmoothScroll, ScrollTrigger } from '@/lib/motion';
 import { lockScroll, setLenis } from '@/lib/scroll-store';
@@ -99,7 +98,6 @@ export default function App() {
         <main>
           <Hero revealed={revealed} printsLive={showScene && prints === 'live'} />
           <Projects />
-          <TryKyro />
           <Work />
           <About />
           <Hire />

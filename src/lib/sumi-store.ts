@@ -36,11 +36,3 @@ export function useSumi() {
     () => on,
   );
 }
-
-export type Verdict = 'allow' | 'caution' | 'block';
-
-/** Lets the Kyro check tell Sumi what it answered, without either knowing the other. Null means that answer is gone. */
-export const verdictEvent = 'sumi:verdict';
-export function tellSumi(verdict: Verdict | null) {
-  window.dispatchEvent(new CustomEvent<Verdict | null>(verdictEvent, { detail: verdict }));
-}
