@@ -63,7 +63,7 @@ export const products: Product[] = [
     index: '02',
     name: 'Turnstile',
     tagline: 'Identity bound tickets and access on Monad',
-    status: 'Live on Monad testnet',
+    status: 'Live demo',
     chain: 'Monad',
     period: 'Sep 2026 to Present',
     image: 'projects/turnstile.webp',
@@ -71,7 +71,7 @@ export const products: Product[] = [
     imageSize: [1920, 1080],
     what: [
       'Buy tickets with your passkey, then get in with it too. No seed phrase, no wallet app.',
-      'Solidity contracts on Monad testnet with 62 tests, relayer that pays gas for users, Envio indexer and 3D venue where you pick your seat. Built for Monad Metropolis.',
+      'Built on Monad testnet for Monad Metropolis: Solidity contracts with 62 tests, relayer that paid gas for users, Envio indexer and 3D venue where you pick your seat. Live demo now runs in your browser.',
     ],
     hard: { label: 'hard part', text: 'One passkey does three jobs: owns your account, signs rotating door codes and encrypts your private passport. Each job got its own key so they never mix.' },
     stack: 'Solidity, Foundry, TypeScript, Hono, Envio, React Three Fiber',
@@ -94,6 +94,7 @@ export const products: Product[] = [
     what: [
       'Paste any Solana wallet and get brokerage statements for its tokenized stocks, with positions, tax lots and profit or loss. Exports to CSV and PDF.',
       'Wallets can sign statements on Solana and my Rust verifier checks them. Built for Stocklana hackathon.',
+      'First version ran on Express and Postgres. Now whole ledger runs in your browser.',
     ],
     hard: { label: 'hard part', text: 'Some tokens arrive with no known cost. Clearbook labels them and keeps them out of totals instead of guessing.' },
     stack: 'React, Vite, Express, Postgres, Drizzle, Rust',
