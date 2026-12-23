@@ -24,10 +24,20 @@ export function lockScroll() {
 
 // `force` lets a menu link scroll even though the menu is still holding the page still.
 export function scrollToId(id: string) {
-  const target = document.getElementById(id);
-  if (!target) return;
+  const section = document.getElementById(id);
+  if (!section) return;
+  // A pinned section sits at the end of its spacer once it has been scrolled past, so aim for the spacer.
+  const target = section.parentElement?.classList.contains('pin-spacer') ? section.parentElement : section;
   if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.4, force: true });
   else target.scrollIntoView({ behavior: 'smooth' });
+}
+
+/** Brings an element to the upper part of the screen, unless its top is already comfortably in view. */
+export function scrollIntoReach(el: HTMLElement) {
+  const { top } = el.getBoundingClientRect();
+  if (top >= 60 && top < window.innerHeight * 0.6) return;
+  if (lenis) lenis.scrollTo(el, { offset: -100, duration: 0.9 });
+  else el.scrollIntoView({ block: 'center' });
 }
 
 export function scrollToTop() {

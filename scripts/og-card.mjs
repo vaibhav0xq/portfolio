@@ -155,7 +155,7 @@ const html = `<!DOCTYPE html>
 
   <!-- The card's own shorter lede. The hero lede in site.ts runs past the 580px column, so this
        is edited by hand and needs a look whenever the hero copy changes. -->
-  <p class="abs lede">A year as the Discord moderator at <b>Talus Labs, Inc.</b> Now developing my own products end to end, from Solidity contracts to the frontend. Kyro, the latest, is live on Arc mainnet.</p>
+  <p class="abs lede">A year as the Discord moderator at <b>Talus Labs, Inc.</b> Now developing my own products end to end, from Solidity contracts to the frontend. Kyro, my main one, is live on Arc mainnet.</p>
   <div class="abs pen">${esc(hero.note)}</div>
   <div class="abs url"><b>vaibhav0xq.com</b> &nbsp;·&nbsp; vaibhav0xq on GitHub &nbsp;·&nbsp; vaibhav_0xq on X</div>
   <div class="abs now"><span class="dot"></span>${esc(hero.now)}</div>

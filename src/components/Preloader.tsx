@@ -28,6 +28,17 @@ function whenAssetsReady() {
   return Promise.race([work.then(() => undefined), cap]);
 }
 
+/** True from the second load in a tab, so a returning visitor gets a quick version of the intro. */
+function seenBefore() {
+  try {
+    const seen = sessionStorage.getItem('intro') === '1';
+    sessionStorage.setItem('intro', '1');
+    return seen;
+  } catch {
+    return false;
+  }
+}
+
 type Props = { onReveal: () => void; onDone: () => void };
 
 /**
@@ -66,6 +77,7 @@ export function Preloader({ onReveal, onDone }: Props) {
         }
       }
 
+      if (seenBefore()) write.timeScale(3);
       write.play();
       const ready = Promise.all([whenAssetsReady(), new Promise<void>((resolve) => write.eventCallback('onComplete', () => resolve()))]);
 
